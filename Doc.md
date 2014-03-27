@@ -2,9 +2,9 @@ Welcome to the BerryPI wiki!
 ***
 ### EXECUTION:
 
-        Run regular calculation with 6x6x4 k-mesh
+Run regular calculation with 6x6x4 k-mesh
 
-        $ berrypi -k6:6:4
+`$ berrypi -k6:6:4`
 
         Subsequent rerun of BerryPI in the same folder without changing
         k-mesh and skipping LAPW1
