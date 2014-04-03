@@ -100,6 +100,8 @@ ATOM  -2: X=0.25000000 Y=0.25000000 Z=0.24900000
 ...
 ```
 
-Restore k-mesh: `x kgen` with 800 points
+Restore k-mesh: `x kgen` with 800 points (shifted)
 
 Reinitialize the electron density: `x dstart`
+
+Run SCF cycle: `rm *scf; rm *broy*; run_lapw`
