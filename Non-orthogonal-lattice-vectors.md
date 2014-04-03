@@ -47,7 +47,7 @@ ATOM  -2: X=0.25000000 Y=0.25000000 Z=0.25100000
 
 `x dstart`
 
-Do not rerun init_lapw as it may realize a higher symmetry.
+Do not rerun `init_lapw` as it may realize a higher symmetry.
 
 5. Run SCF sycle
 
