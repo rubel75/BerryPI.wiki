@@ -1,7 +1,7 @@
 ### GaAs (2-atom basis)
 ***
 
-1. Creating a template structure file _l1.struct_
+#. Creating a template structure file _l1.struct_
 
 ```
 GaAs
