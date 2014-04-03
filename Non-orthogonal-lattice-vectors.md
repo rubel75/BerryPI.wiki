@@ -141,17 +141,17 @@ Here we deal with the situation where the electronic phase is computed for the *
 
 * Compute the electronic phase difference (rad) between _l1_ and _l2_
 ```
-[-3.222001e+00, -3.222001e+00, -3.006064e+00] -
-[-3.006026e+00, -3.006026e+00, -3.222016e+00] =
-[-0.21598,  -0.21598,   0.21595]
+dPsi_el = [-3.222001e+00, -3.222001e+00, -3.006064e+00] -
+          [-3.006026e+00, -3.006026e+00, -3.222016e+00]
+        = [-0.21598,  -0.21598,   0.21595]
 ```
 Here it is preferable to deal with unwrapped phases because of the phase transitions through -pi.
 
 * Transform electronic phase into electronic polarization
 ```
-dPel(j) = e*dPsi(j)*R(j)/(Omega*2pi)
+dPel(j) = e*dPsi_el(j)*R(j)/(Omega*2pi)
 ```
-here _e_ is the elementary charge, _dPsi(j)_ is the electronic phase difference for direction _j_, _R(j)_ is the corresponding real-space lattice vector length, _Omega_ is the primitive cell volume.
+here _e_ is the elementary charge, _dPsi_el(j)_ is the electronic phase difference for direction _j_, _R(j)_ is the corresponding real-space lattice vector length, _Omega_ is the primitive cell volume.
 
 For the primitive lattice vectors (Bohr):
 ```
@@ -214,4 +214,22 @@ dPel' = [-4.9497e-06,  -4.9497e-06,  -6.8930e-02] (C/m^2)
 ```
 No surprise that Z-component of the electronic polarization dominates.
 
-* 
+* Compute the ionic polarization component.
+```
+dPion' = [-5.013188e-01, -5.013188e-01, -4.712397e-01] -
+         [-5.013188e-01, -5.013188e-01, -5.313979e-01]
+       = [0.000000,   0.000000,   0.060158] (C/m^2)
+```
+This polarization is already given in the conventional coordinate system.
+
+* Finally the polarization difference and the effective charge
+```
+dP' = dPel' + dPion'
+    = [-4.9497e-06,  -4.9497e-06,  -6.8930e-02] +
+      [   0.000000,     0.000000,     0.060158]
+    = [-4.9497e-06,  -4.9497e-06,  -8.7720e-03] (C/m^2)
+Z*_As(3,3) = (Omega/e) * dP'(3)/dr(3)
+           = (304.81128/1.60217657e-19) * (-8.7720e-03)/((0.251-0.249)*10.683093)*(0.529177e-10)^2
+           = -2.1872
+```
+Here the factor _(0.529177e-10)^2_ accounts for the Bohr -> m units conversion.
