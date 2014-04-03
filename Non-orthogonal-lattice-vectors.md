@@ -2,7 +2,7 @@
 
 Here we perform calculation of a Born effective charge in GaAs.
 
-* Creating a template structure file _l1.struct_
+* Creating a template structure file _GaAs1.struct_
 ```
 GaAs
 F   LATTICE,NONEQUIV.ATOMS:  2
@@ -33,7 +33,7 @@ We are intended to displace As and give it the least symmetric displacement from
 
 `init_lapw -b -vxc 5 -rkmax 7 -numk 800`
 
-* Edit the structure file _l1.struc_
+* Edit the structure file _GaAs1.struc_
 
 Introduce a displacement of +0.001 fractional units along Z-axis
 
@@ -88,11 +88,11 @@ Ionic polarization (C/m2)     sp(1)       [-5.013188e-01, -5.013188e-01, -4.7123
 
 * Perform a similar run for the displacement of As by -0.001 along the Z-axis
 
-Copy case: `cp -r ../l1 ../l2; cd ../l2`
+Copy case: `cp -r ../GaAs1 ../GaAs2; cd ../GaAs2`
 
-Rename files: `rename_files l1 l2`
+Rename files: `rename_files GaAs1 GaAs2`
 
-Edit structure file _l2.struct_:
+Edit structure file _GaAs2.struct_:
 
 ```
 ...
@@ -139,7 +139,7 @@ Ionic polarization (C/m2)     sp(1)       [-5.013188e-01, -5.013188e-01, -5.3139
 
 Here we deal with a situation where the electronic phase is computed for the **primitive** lattice vectors, whereas the ionic phase is computed for the **conventional** lattice. This situation is not _yet_ properly handled by BerryPI. Some manual work is required.
 
-* Compute the electronic phase difference (rad) between _l1_ and _l2_
+* Compute the electronic phase difference (rad) between _GaAs1_ and _GaAs2_
 ```
 dPsi_el = [-3.222001e+00, -3.222001e+00, -3.006064e+00] -
           [-3.006026e+00, -3.006026e+00, -3.222016e+00]
@@ -155,7 +155,7 @@ here _e_ is the elementary charge, _dPsi_el(j)_ is the electronic phase differen
 
 For the primitive lattice vectors (Bohr):
 ```
-[oleg@feynman l2]$ less l2.outputkgen
+[oleg@feynman GaAs2]$ less GaAs2.outputkgen
  ortho=  T
   R1 =   0.000000  5.341546  5.341546
   R2 =   5.341546  0.000000  5.341546
@@ -165,7 +165,7 @@ For the primitive lattice vectors (Bohr):
 
 For the volume (Bohr^3):
 ```
-[oleg@feynman l2]$ grep :VOL *scf
+[oleg@feynman GaAs2]$ grep :VOL *scf
 :VOL  : UNIT CELL VOLUME =     304.81128
 ...
 ```
