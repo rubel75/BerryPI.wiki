@@ -43,7 +43,7 @@ ATOM  -2: X=0.25000000 Y=0.25000000 Z=0.25100000
 ...
 ```
 
-* Initialized the electron density only
+* Initialize the electron density only
 
 `x dstart`
 
@@ -137,7 +137,7 @@ Ionic polarization (C/m2)     sp(1)       [-5.013188e-01, -5.013188e-01, -5.3139
 ...
 ```
 
-Here we deal with the situation where the electronic phase is computed for the **primitive** lattice vectors, whereas the ionic phase is computed for the **conventional** lattice. This situation is not _yet_ properly handled by BerryPI. Some manual work is required.
+Here we deal with a situation where the electronic phase is computed for the **primitive** lattice vectors, whereas the ionic phase is computed for the **conventional** lattice. This situation is not _yet_ properly handled by BerryPI. Some manual work is required.
 
 * Compute the electronic phase difference (rad) between _l1_ and _l2_
 ```
@@ -232,7 +232,11 @@ dP' = dPel' + dPion'
 Z*_As(3,3) = (Omega/e) * dP'(3)/dr(3)
            = (304.81128/1.60217657e-19) * (-8.7720e-03)/((0.251-0.249)*10.683093)*(0.529177e-10)^2
            = -2.1872
+
+Z*_As(1,3) = (Omega/e) * dP'(1)/dr(3)
+           = (304.81128/1.60217657e-19) * (-4.9497e-06)/((0.251-0.249)*10.683093)*(0.529177e-10)^2
+           = -0.0012
 ```
 Here the factor _(0.529177e-10)^2_ accounts for the Bohr -> m units conversion.
 
-Obtained result is remarkably close the the value of Z* = -2.185 found in tutorial 2 using the supercell. The negative sign indicates a more electronegative element.
+Obtained result is remarkably close the the value of Z* = -2.185 found in tutorial 2 using the supercell. The negative sign indicates a more electronegative element. Other components of the effective charge tensor _Z*(i,j)_ (_i,j=1,2,3_) can be found in a similar way. For this particular structure, the symmetry implies identical diagonal components _Z*(i,i)_ and almost zero off-diagonal components _Z*(i,j)_.
