@@ -135,7 +135,7 @@ Here we perform calculation of a Born effective charge in GaAs.
             [-3.006026e+00, -3.006026e+00, -3.222016e+00]
           = [-0.21598,  -0.21598,   0.21595]
   ```
-Here it is preferable to deal with unwrapped phases because of the phase transitions through -pi.
+ Here it is preferable to deal with unwrapped phases because of the phase transitions through -pi.
 
 9. Transform electronic phase into electronic polarization
   ```
