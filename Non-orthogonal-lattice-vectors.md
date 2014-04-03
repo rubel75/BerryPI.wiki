@@ -1,7 +1,7 @@
 ### GaAs (2-atom basis)
 ***
 
-1. Creating a template structure file
+1. Creating a template structure file _l1.struct_
 
 ```
 GaAs
@@ -27,8 +27,24 @@ LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
        1
 ```
 
-We are intended to displace As and give the least symmetric coordinates (not just `1/4 1/4 1/4`). Latter we are going to edit them.
+We are intended to displace As and give the least symmetric coordinates (not just `1/4 1/4 1/4`). This will give us a maximum flexibility for editing them latter.
 
 2. Initialize calculation
 
 `init_lapw -b -vxc 5 -rkmax 7 -numk 800`
+
+3. Edit the structure file _l1.struc_
+
+Introduce a displacement of 0.001 fractional units along Z-axis
+
+```
+...
+ATOM  -2: X=0.25000000 Y=0.25000000 Z=0.25100000
+...
+```
+
+4. Initialized the electron density only
+
+`x dstart`
+
+5. 
