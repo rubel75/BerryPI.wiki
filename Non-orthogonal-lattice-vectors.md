@@ -173,8 +173,8 @@ For the volume (Bohr^3):
 So we have the result for polarization difference in the **primitive** coordinates
 ```
 dPel = 1.60217657e-19/(304.81128*2*pi)*7.5541*[-0.21598,  -0.21598,   0.21595]
-= [-1.3649e-22  -1.3649e-22   1.3647e-22] (C/Bohr^2)
-= [-0.048741  -0.048741   0.048734] (C/m^2)
+     = [-1.3649e-22  -1.3649e-22   1.3647e-22] (C/Bohr^2)
+     = [-0.048741  -0.048741   0.048734] (C/m^2)
 ```
 
 * Convert the _dPel_ vector from primitive to **conventional** lattice coordinates using the following octave script:
