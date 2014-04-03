@@ -148,3 +148,70 @@ Here we deal with the situation where the electronic phase is computed for the *
 Here it is preferable to deal with unwrapped phases because of the phase transitions through -pi.
 
 * Transform electronic phase into electronic polarization
+```
+dPel(j) = e*dPsi(j)*R(j)/(Omega*2pi)
+```
+here _e_ is the elementary charge, _dPsi(j)_ is the electronic phase difference for direction _j_, _R(j)_ is the corresponding real-space lattice vector length, _Omega_ is the primitive cell volume.
+
+For the primitive lattice vectors (Bohr):
+```
+[oleg@feynman l2]$ less l2.outputkgen
+ ortho=  T
+  R1 =   0.000000  5.341546  5.341546
+  R2 =   5.341546  0.000000  5.341546
+  R3 =   5.341546  5.341546  0.000000
+...
+```
+
+For the volume (Bohr^3):
+```
+[oleg@feynman l2]$ grep :VOL *scf
+:VOL  : UNIT CELL VOLUME =     304.81128
+...
+```
+
+So we have the result for polarization difference in the **primitive** coordinates
+```
+dPel = 1.60217657e-19/(304.81128*2*pi)*7.5541*[-0.21598,  -0.21598,   0.21595]
+= [-1.3649e-22  -1.3649e-22   1.3647e-22] (C/Bohr^2)
+= [-0.048741  -0.048741   0.048734] (C/m^2)
+```
+
+* Convert the _dPel_ vector from primitive to **conventional** lattice coordinates using the following octave script:
+```octave
+% Electronic polarization vector in the primitive coord. system
+Pel = [-0.048741  -0.048741   0.048734];
+
+% Primitive lattice vectors
+u1 = [0.000000  5.341546  5.341546];
+u2 = [5.341546  0.000000  5.341546];
+u3 = [5.341546  5.341546  0.000000];
+
+% New coordinate system (cartesian)
+u1pr = [1 0 0];
+u2pr = [0 1 0];
+u3pr = [0 0 1];
+
+% renormalize unit vectors
+u1 = u1/sqrt(dot(u1,u1));
+u2 = u2/sqrt(dot(u2,u2));
+u3 = u3/sqrt(dot(u3,u3));
+u1pr = u1pr/sqrt(dot(u1pr,u1pr));
+u2pr = u2pr/sqrt(dot(u2pr,u2pr));
+u3pr = u3pr/sqrt(dot(u3pr,u3pr));
+
+% Vector Pel in the new coord. system
+Pelpr = zeros(size(Pel));
+Pelpr(1) = Pel(1)*dot(u1pr,u1) + Pel(2)*dot(u1pr,u2) + Pel(3)*dot(u1pr,u3);
+Pelpr(2) = Pel(1)*dot(u2pr,u1) + Pel(2)*dot(u2pr,u2) + Pel(3)*dot(u2pr,u3);
+Pelpr(3) = Pel(1)*dot(u3pr,u1) + Pel(2)*dot(u3pr,u2) + Pel(3)*dot(u3pr,u3);
+disp('Pelpr ='), disp(Pelpr), disp('(units are the same as for Pel)');
+```
+
+The resultant vector in the **conventional** (Cartesian) coordinate system is
+```
+dPel' = [-4.9497e-06,  -4.9497e-06,  -6.8930e-02] (C/m^2)
+```
+No surprise that Z-component of the electronic polarization dominates.
+
+* 
