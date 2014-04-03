@@ -245,3 +245,5 @@ Obtained result is remarkably close the the value of Z* = -2.185 found in tutori
 Z*_As = |  0    -2.19  0    |
         |  0     0    -2.19 |
 ```
+
+Note: completed using WIEN2k 13.1, WIEN2WANNIER 1.0-betta2, BerryPI 1.2, Python 2.7.4, Numpy 1.6.2
