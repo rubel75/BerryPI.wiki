@@ -233,3 +233,5 @@ Z*_As(3,3) = (Omega/e) * dP'(3)/dr(3)
            = -2.1872
 ```
 Here the factor _(0.529177e-10)^2_ accounts for the Bohr -> m units conversion.
+
+Obtained result is remarkably close the the value of Z* = -2.185 found in tutorial 2 using the supercell. The negative sign indicates a more electronegative element.
