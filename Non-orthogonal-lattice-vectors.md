@@ -47,4 +47,12 @@ ATOM  -2: X=0.25000000 Y=0.25000000 Z=0.25100000
 
 `x dstart`
 
-5. 
+Do not rerun init_lapw as it may realize a higher symmetry.
+
+5. Run SCF sycle
+
+`run_lapw`
+
+6. Run BerryPI
+
+`berrypi -k 6:6:6`
