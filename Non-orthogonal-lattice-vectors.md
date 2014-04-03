@@ -33,7 +33,7 @@ We intend to displace As and give it the least symmetric displacement from ideal
 
 `init_lapw -b -vxc 5 -rkmax 7 -numk 800`
 
-* Edit the structure file _GaAs1.struc_
+* Edit the structure file _GaAs1.struct_
 
 Introduce a displacement of +0.001 fractional units along Z-axis
 
