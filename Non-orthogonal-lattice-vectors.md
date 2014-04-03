@@ -27,7 +27,7 @@ LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
        1
 ```
 
-We are intended to displace As and give the least symmetric coordinates (not just `1/4 1/4 1/4`). This will give us a maximum flexibility for editing them latter.
+We are intended to displace As and give it the least symmetric displacement from ideal `1/4 1/4 1/4`. This will give us a maximum flexibility for editing them latter.
 
 * Initialize calculation
 
