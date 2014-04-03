@@ -1,8 +1,8 @@
 ### GaAs (2-atom basis)
-***
 
-#. Creating a template structure file _l1.struct_
+Here we perform calculation of a Born effective charge in GaAs.
 
+* Creating a template structure file _l1.struct_
 ```
 GaAs
 F   LATTICE,NONEQUIV.ATOMS:  2
@@ -29,11 +29,11 @@ LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
 
 We are intended to displace As and give the least symmetric coordinates (not just `1/4 1/4 1/4`). This will give us a maximum flexibility for editing them latter.
 
-2. Initialize calculation
+* Initialize calculation
 
 `init_lapw -b -vxc 5 -rkmax 7 -numk 800`
 
-3. Edit the structure file _l1.struc_
+* Edit the structure file _l1.struc_
 
 Introduce a displacement of +0.001 fractional units along Z-axis
 
@@ -43,17 +43,17 @@ ATOM  -2: X=0.25000000 Y=0.25000000 Z=0.25100000
 ...
 ```
 
-4. Initialized the electron density only
+* Initialized the electron density only
 
 `x dstart`
 
 Do not rerun `init_lapw` as it may realize a higher symmetry. The intention is to keep symmetry unchanged between subsequent runs.
 
-5. Run SCF sycle
+* Run SCF sycle
 
 `run_lapw`
 
-6. Run BerryPI
+* Run BerryPI
 
 `berrypi -k 6:6:6`
 
@@ -86,7 +86,7 @@ Ionic polarization (C/m2)     sp(1)       [-5.013188e-01, -5.013188e-01, -4.7123
 ...
 ```
 
-7. Perform a similar run for the displacement of As by -0.001 along the Z-axis
+* Perform a similar run for the displacement of As by -0.001 along the Z-axis
 
 Copy case: `cp -r ../l1 ../l2; cd ../l2`
 
@@ -105,3 +105,46 @@ Restore k-mesh: `x kgen` with 800 points (shifted)
 Reinitialize the electron density: `x dstart`
 
 Run SCF cycle: `rm *scf; rm *broy*; run_lapw`
+
+Run BerryPI: `berrypi -k 6:6:6`
+
+Results of the calculation are
+
+```
+...
+CALCULATION OF ELECTRONIC POLARIZATION
+=======================================================================================
+Value                           |  spin   |    dir(1)    |    dir(2)    |    dir(3)
+---------------------------------------------------------------------------------------
+Berry phase (rad) [-pi ... +pi]    sp(1)  [-1.503013e+00, -1.503013e+00, -1.611008e+00]
+Berry phase (rad)                  up+dn  [-3.006026e+00, -3.006026e+00, -3.222016e+00]
+Berry phase (rad) [-pi ... +pi]    up+dn  [-3.006026e+00, -3.006026e+00,  3.061169e+00]
+Electronic polarization (C/m2)     sp(1)  [-9.593715e-01, -9.593715e-01,  9.769706e-01]
+=======================================================================================
+
+CALCULATION OF IONIC POLARIZATION
+=======================================================================================
+Elem.|  Fractional coord.  |  spin |valence|    dir(1)    |    dir(2)    |    dir(3)
+---------------------------------------------------------------------------------------
+                                          +------------ Ionic phase (rad) ------------+
+Ga  (0.0000, 0.0000, 0.0000)  sp(1) 13.00 [ 0.000000e+00,  0.000000e+00,  0.000000e+00]
+As  (0.2500, 0.2500, 0.2490)  sp(1) 15.00 [ 2.356194e+01,  2.356194e+01,  2.346770e+01]
+---------------------------------------------------------------------------------------
+Total ionic phase (rad)       sp(1)       [ 2.356194e+01,  2.356194e+01,  2.346770e+01]
+Total ionic phase wrap. (rad) sp(1)       [-1.570796e+00, -1.570796e+00, -1.665044e+00]
+Ionic polarization (C/m2)     sp(1)       [-5.013188e-01, -5.013188e-01, -5.313979e-01]
+=======================================================================================
+...
+```
+
+Here we deal with the situation where the electronic phase is computed for the **primitive** lattice vectors, whereas the ionic phase is computed for the **conventional** lattice. This situation is not _yet_ properly handled by BerryPI. Some manual work is required.
+
+* Compute the electronic phase difference (rad) between _l1_ and _l2_
+```
+[-3.222001e+00, -3.222001e+00, -3.006064e+00] -
+[-3.006026e+00, -3.006026e+00, -3.222016e+00] =
+[-0.21598,  -0.21598,   0.21595]
+```
+Here it is preferable to deal with unwrapped phases because of the phase transitions through -pi.
+
+* Transform electronic phase into electronic polarization
