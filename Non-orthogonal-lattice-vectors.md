@@ -1,5 +1,34 @@
 ### GaAs (2-atom basis)
 ***
 
-0. Create a structure file
-``
+1. Creating a template structure file
+
+```
+GaAs
+F   LATTICE,NONEQUIV.ATOMS:  2
+MODE OF CALC=RELA unit=bohr
+ 10.683093 10.683093 10.683093 90.000000 90.000000 90.000000
+ATOM  -1: X=0.00000000 Y=0.00000000 Z=0.00000000
+          MULT= 1          ISPLIT= 8
+Ga         NPT=  781  R0=0.00005000 RMT=    2.0000   Z: 31.0
+LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
+                     0.0000000 1.0000000 0.0000000
+                     0.0000000 0.0000000 1.0000000
+ATOM  -2: X=0.25100000 Y=0.25200000 Z=0.25300000
+          MULT= 1          ISPLIT= 8
+As         NPT=  781  R0=0.00005000 RMT=    2.0000   Z: 33.0
+LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
+                     0.0000000 1.0000000 0.0000000
+                     0.0000000 0.0000000 1.0000000
+   1      NUMBER OF SYMMETRY OPERATIONS
+ 1 0 0 0.00000000
+ 0 1 0 0.00000000
+ 0 0 1 0.00000000
+       1
+```
+
+We are intended to displace As and give the least symmetric coordinates (not just `1/4 1/4 1/4`). Latter we are going to edit them.
+
+2. Initialize calculation
+
+`init_lapw -b -vxc 5 -rkmax 7 -numk 800`
