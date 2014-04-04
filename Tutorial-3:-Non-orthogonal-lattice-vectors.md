@@ -4,7 +4,6 @@ Here we perform calculation of a Born effective charge in GaAs.
 
 1. Creating a template structure file _GaAs1.struct_
 
-  It is the best to get the file from a repository [BerryPI/tutorials/tutorial3/GaAs1/GaAs1.struct](https://github.com/spichardo/BerryPI/blob/master/tutorials/tutorial3/GaAs1/GaAs1.struct) and modify `ATOM  -2: X=0.25100000 Y=0.25200000 Z=0.25300000`, since some spaces may not be correctly displayed below.
   ```
   GaAs
   F   LATTICE,NONEQUIV.ATOMS:  2
@@ -28,8 +27,7 @@ Here we perform calculation of a Born effective charge in GaAs.
    0 0 1 0.00000000
          1
   ```
-
- We intend to displace As and give it the least symmetric displacement from ideal `1/4 1/4 1/4`. This will give us a maximum flexibility in the choice of a displacement vector later.
+  It is the best to get the file from a repository [BerryPI/tutorials/tutorial3/GaAs1/GaAs1.struct](https://github.com/spichardo/BerryPI/blob/master/tutorials/tutorial3/GaAs1/GaAs1.struct) and modify `ATOM  -2: X=0.25100000 Y=0.25200000 Z=0.25300000`, since some spaces may not be correctly displayed above. We intend to displace As and give it the least symmetric displacement from ideal `1/4 1/4 1/4`. This will give us a maximum flexibility in the choice of a displacement vector later.
 
 2. Initialize calculation
 
