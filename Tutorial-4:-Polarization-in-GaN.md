@@ -149,20 +149,20 @@ Now we can switch to another work directory _GaN-ZB_
 
  Here we keep k-mesh used for the Berry phase integration identical to the wurtzite case. The results of the calculation are
 
-  ```
+ ```
   ...
-  SUMMARY OF POLARIZATION CALCULATION
-  =======================================================================================
-  Value                           |  spin   |    dir(1)    |    dir(2)    |    dir(3)
-  ---------------------------------------------------------------------------------------
-  Electronic polarization (C/m2)     sp(1)  [-1.219101e-03,  1.219101e-03, -1.727041e-04]
-  Ionic polarization (C/m2)          sp(1)  [ 1.165061e-10,  1.165088e-10, -4.644818e-01]
-  Tot. spin polariz.=Pion+Pel (C/m2) sp(1)  [-1.219101e-03,  1.219101e-03, -4.646545e-01]
-  ---------------------------------------------------------------------------------------
-  TOTAL POLARIZATION (C/m2)          both   [-1.219101e-03,  1.219101e-03, -4.646545e-01]
-  ======================================================================================= 
+ SUMMARY OF POLARIZATION CALCULATION
+ =======================================================================================
+ Value                           |  spin   |    dir(1)    |    dir(2)    |    dir(3)
+ ---------------------------------------------------------------------------------------
+ Electronic polarization (C/m2)     sp(1)  [-1.219101e-03,  1.219101e-03, -1.727041e-04]
+ Ionic polarization (C/m2)          sp(1)  [ 1.165061e-10,  1.165088e-10, -4.644818e-01]
+ Tot. spin polariz.=Pion+Pel (C/m2) sp(1)  [-1.219101e-03,  1.219101e-03, -4.646545e-01]
+ ---------------------------------------------------------------------------------------
+ TOTAL POLARIZATION (C/m2)          both   [-1.219101e-03,  1.219101e-03, -4.646545e-01]
+ ======================================================================================= 
   ...
-  ``` 
+ ``` 
  This result can be quote puzzling, since we would expect the polarization to vanish in the ZB structure for symmetry reasons. As we can see the polarization is non-zero only along Z-axis, which corresponds to [0001] direction.
 
 7. Perform a similar run for the displacement of As by -0.001 along the Z-axis
