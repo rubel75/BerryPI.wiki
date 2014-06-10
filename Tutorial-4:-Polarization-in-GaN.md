@@ -10,7 +10,9 @@ Note: `Ps` is a property of the interface rather than GaN alone.
 
 ### Wurtzite GaN
 
-1. Creating a template structure file _GaN-W.struct_
+Let's create a work directory _GaN-W_
+
+1. Creating the structure file _GaN-W.struct_
 
   ```
   GaN 4 atoms
@@ -46,58 +48,122 @@ Note: `Ps` is a property of the interface rather than GaN alone.
 
  Here we opt for LDA exchange-correlation functional and the resultant `8x8x4` k-mesh, which is dense enough for the purpose of this calculations.
 
-3. Edit the structure file _GaAs1.struct_
-
- Introduce a displacement of +0.001 fractional units along Z-axis
-  ```
-  ...
-  ATOM  -2: X=0.25000000 Y=0.25000000 Z=0.25100000
-  ...
-  ```
-  Alternatively, you can get the file at [BerryPI/tutorials/tutorial3/GaAs1/GaAs1.struct](https://github.com/spichardo/BerryPI/blob/master/tutorials/tutorial3/GaAs1/GaAs1.struct)
-
-4. Initialize the electron density only
-
- `x dstart`
-
- (!) Do not rerun `init_lapw` as it may realize a higher symmetry. The intention is to keep symmetry unchanged between subsequent runs.
-
-5. Run SCF sycle
+3. Run SCF calculation
 
  `run_lapw`
 
-6. Run BerryPI
+ It might be a good idea to speed up the process by getting more cores involved `export OMP_NUM_THREADS=4`
 
- `berrypi -k 6:6:6`
+4. Run BerryPI
+
+ `berrypi -k 8:8:8`
 
  The results of the calculation are
 
   ```
   ...
-  CALCULATION OF ELECTRONIC POLARIZATION
+  SUMMARY OF POLARIZATION CALCULATION
   =======================================================================================
   Value                           |  spin   |    dir(1)    |    dir(2)    |    dir(3)
   ---------------------------------------------------------------------------------------
-  Berry phase (rad) [-pi ... +pi]    sp(1)  [-1.611000e+00, -1.611000e+00, -1.503032e+00]
-  Berry phase (rad)                  up+dn  [-3.222001e+00, -3.222001e+00, -3.006064e+00]
-  Berry phase (rad) [-pi ... +pi]    up+dn  [ 3.061185e+00,  3.061185e+00, -3.006064e+00]
-  Electronic polarization (C/m2)     sp(1)  [ 9.769755e-01,  9.769755e-01, -9.593836e-01]
-  =======================================================================================
-
-  CALCULATION OF IONIC POLARIZATION
-  =======================================================================================
-  Elem.|  Fractional coord.  |  spin |valence|    dir(1)    |    dir(2)    |    dir(3)
+  Electronic polarization (C/m2)     sp(1)  [ 2.223396e-10,  1.205149e-07, -5.612307e-02]
+  Ionic polarization (C/m2)          sp(1)  [ 1.750356e-10, -2.049427e-07, -4.386009e-01]
+  Tot. spin polariz.=Pion+Pel (C/m2) sp(1)  [ 3.973752e-10, -8.442784e-08, -4.947239e-01]
   ---------------------------------------------------------------------------------------
-                                            +------------ Ionic phase (rad) ------------+
-  Ga  (0.0000, 0.0000, 0.0000)  sp(1) 13.00 [ 0.000000e+00,  0.000000e+00,  0.000000e+00]
-  As  (0.2500, 0.2500, 0.2510)  sp(1) 15.00 [ 2.356194e+01,  2.356194e+01,  2.365619e+01]
-  ---------------------------------------------------------------------------------------
-  Total ionic phase (rad)       sp(1)       [ 2.356194e+01,  2.356194e+01,  2.365619e+01]
-  Total ionic phase wrap. (rad) sp(1)       [-1.570796e+00, -1.570796e+00, -1.476549e+00]
-  Ionic polarization (C/m2)     sp(1)       [-5.013188e-01, -5.013188e-01, -4.712397e-01]
+  TOTAL POLARIZATION (C/m2)          both   [ 3.973752e-10, -8.442784e-08, -4.947239e-01]
   =======================================================================================
   ...
   ``` 
+ As we can see the polarization (-0.4947 C/m2) is non-zero only along Z-axis, which corresponds to [0001] direction.
+
+
+### Zinc-blende GaN
+
+Now we can switch to another work directory _GaN-ZB_
+
+1. Creating the structure file _GaN-ZB.struct_
+
+  ```
+  GaN cubic
+  H   LATTICE,NONEQUIV.ATOMS:  6156_P3m1
+  MODE OF CALC=RELA unit=bohr
+    5.963131  5.963131 14.606628 90.000000 90.000000120.000000
+  ATOM  -1: X=0.00000000 Y=0.00000000 Z=0.00000000
+            MULT= 1          ISPLIT= 4
+  Ga1        NPT=  781  R0=0.00005000 RMT=    1.9300   Z: 31.0
+  LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
+                       0.0000000 1.0000000 0.0000000
+                       0.0000000 0.0000000 1.0000000
+  ATOM  -2: X=0.00000000 Y=0.00000000 Z=0.25000000
+            MULT= 1          ISPLIT= 4
+  N 1        NPT=  781  R0=0.00010000 RMT=    1.5000   Z:  7.0
+  LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
+                       0.0000000 1.0000000 0.0000000
+                       0.0000000 0.0000000 1.0000000
+  ATOM  -3: X=0.33333333 Y=0.66666667 Z=0.33333333
+            MULT= 1          ISPLIT= 4
+  Ga2        NPT=  781  R0=0.00005000 RMT=    1.9300   Z: 31.0
+  LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
+                       0.0000000 1.0000000 0.0000000
+                       0.0000000 0.0000000 1.0000000
+  ATOM  -4: X=0.33333333 Y=0.66666667 Z=0.58333333
+            MULT= 1          ISPLIT= 4
+  N 2        NPT=  781  R0=0.00010000 RMT=    1.5000   Z:  7.0
+  LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
+                       0.0000000 1.0000000 0.0000000
+                       0.0000000 0.0000000 1.0000000
+  ATOM  -5: X=0.66666667 Y=0.33333333 Z=0.66666667
+            MULT= 1          ISPLIT= 4
+  Ga3        NPT=  781  R0=0.00005000 RMT=    1.9300   Z: 31.0
+  LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
+                       0.0000000 1.0000000 0.0000000
+                       0.0000000 0.0000000 1.0000000
+  ATOM  -6: X=0.66666667 Y=0.33333333 Z=0.91666667
+            MULT= 1          ISPLIT= 4
+  N 3        NPT=  781  R0=0.00010000 RMT=    1.5000   Z:  7.0
+  LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
+                       0.0000000 1.0000000 0.0000000
+                       0.0000000 0.0000000 1.0000000
+     6      NUMBER OF SYMMETRY OPERATIONS
+   1 0 0 0.00000000
+   0 1 0 0.00000000
+   0 0 1 0.00000000
+         1
+  ...
+  ```
+  It is the best to get the file from a repository [BerryPI/tutorials/tutorial4/GaN-ZB/GaN-ZB.struct](https://github.com/spichardo/BerryPI/blob/master/tutorials/tutorial4/GaN-ZB/GaN-ZB.struct). The structure has 6 atoms vs 4 atoms for the wurtzite structure. Here the lattice parameter _a = b = 5.963131_ Bohr is the same as for the wurtzite structure above (otherwise how do we imagine the heterointerface), however we cannot use the same _c_, even resealed. The ideal zinc-blende _c = a*sqrt(6) = 14.606628_ Bohr. Next steps are identical to the wirtzite case.
+
+2. Initialize calculation
+
+ `init_lapw -b -vxc 5 -rkmax 7 -numk 200`
+
+ Here we opt for 200 k-points that results in `8x8x2` k-mesh. This is a consequence of smaller Brillouin zone for the ZB structure in comparison to W structure.
+
+3. Run SCF calculation
+
+ `run_lapw`
+
+4. Run BerryPI
+
+ `berrypi -k 8:8:8`
+
+ Here we keep k-mesh used for the Berry phase integration identical to the wurtzite case. The results of the calculation are
+
+  ```
+  ...
+  SUMMARY OF POLARIZATION CALCULATION
+  =======================================================================================
+  Value                           |  spin   |    dir(1)    |    dir(2)    |    dir(3)
+  ---------------------------------------------------------------------------------------
+  Electronic polarization (C/m2)     sp(1)  [-1.219101e-03,  1.219101e-03, -1.727041e-04]
+  Ionic polarization (C/m2)          sp(1)  [ 1.165061e-10,  1.165088e-10, -4.644818e-01]
+  Tot. spin polariz.=Pion+Pel (C/m2) sp(1)  [-1.219101e-03,  1.219101e-03, -4.646545e-01]
+  ---------------------------------------------------------------------------------------
+  TOTAL POLARIZATION (C/m2)          both   [-1.219101e-03,  1.219101e-03, -4.646545e-01]
+  ======================================================================================= 
+  ...
+  ``` 
+ This result can be quote puzzling, since we would expect the polarization to vanish in the ZB structure for symmetry reasons. As we can see the polarization is non-zero only along Z-axis, which corresponds to [0001] direction.
 
 7. Perform a similar run for the displacement of As by -0.001 along the Z-axis
  * Copy case: `cp -r ../GaAs1 ../GaAs2; cd ../GaAs2`
