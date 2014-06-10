@@ -171,6 +171,6 @@ Finally, we can compute the polarization difference
 ```
 Ps = -4.646545e-01 - (-4.947239e-01) = 0.030 C/m2
 ```
-The obtained result agrees with _Ps = -0.029_ C/m2 reported by Bernardini _et al._ [Phys. Rev. B 56, R10024 (1997)](http://dx.doi.org/10.1103/PhysRevB.56.R10024); it is also consistent with _Ps = -0.022_ C/m2 measured by Lähnemann _et al._ [Phys. Rev. B 86, 081302(R) (2012)](http://dx.doi.org/10.1103/PhysRevB.86.081302). The sign of _P_ and _Ps_ depends on the orientation of our structure and will flip upon flipping the structure along c-axis.
+The obtained result agrees with _Ps = -0.029_ C/m2 reported by Bernardini _et al._ [Phys. Rev. B 56, R10024 (1997)](http://dx.doi.org/10.1103/PhysRevB.56.R10024); it is also consistent with _Ps = -0.022_ C/m2 measured by Lähnemann _et al._ [Phys. Rev. B 86, 081302(R) (2012)](http://dx.doi.org/10.1103/PhysRevB.86.081302) for the heterointerface W/ZB GaN. The sign of _P_ and _Ps_ depends on the orientation of our structure and will flip upon flipping the structure along c-axis.
 
 Note: completed using WIEN2k 13.1, WIEN2WANNIER 1.0-beta2, BerryPI 1.2, Python 2.7.4, Numpy 1.6.2
