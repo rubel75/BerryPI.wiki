@@ -131,7 +131,7 @@ Now we can switch to another work directory _GaN-ZB_
          1
   ...
   ```
-  It is the best to get the file from a repository [BerryPI/tutorials/tutorial4/GaN-ZB/GaN-ZB.struct](https://github.com/spichardo/BerryPI/blob/master/tutorials/tutorial4/GaN-ZB/GaN-ZB.struct). The structure has 6 atoms vs 4 atoms for the wurtzite structure. Here the lattice parameter _a = b = 5.963131_ Bohr is the same as for the wurtzite structure above (otherwise how do we imagine the heterointerface), however we cannot use the same _c_, even resealed. The ideal zinc-blende _c = a*sqrt(6) = 14.606628_ Bohr. Next steps are identical to the wirtzite case.
+  It is the best to get the file from a repository [BerryPI/tutorials/tutorial4/GaN-ZB/GaN-ZB.struct](https://github.com/spichardo/BerryPI/blob/master/tutorials/tutorial4/GaN-ZB/GaN-ZB.struct). The structure has 6 atoms vs 4 atoms for the wurtzite structure. Here the lattice parameter _a = b = 5.963131_ Bohr is the same as for the wurtzite structure above (otherwise how do we imagine the heterointerface), however we cannot use the same _c_, even re-scaled. The ideal zinc-blende _c = a*sqrt(6) = 14.606628_ Bohr. Next steps are identical to the wirtzite case.
 
 2. Initialize calculation
 
