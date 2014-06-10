@@ -6,41 +6,45 @@ Our basic steps will include obtaining SCF electron density for these structures
 ```
 Ps = P(ZB) - P(W)
 ```
+Note: `Ps` is a property of the interface rather than GaN alone.
 
 ### Wurtzite GaN
 
-Here we perform calculation of a Born effective charge in GaAs.
-
-1. Creating a template structure file _GaAs1.struct_
+1. Creating a template structure file _GaN-W.struct_
 
   ```
-  GaAs
-  F   LATTICE,NONEQUIV.ATOMS:  2
+  GaN 4 atoms
+  H   LATTICE,NONEQUIV.ATOMS:  2186_P63mc
   MODE OF CALC=RELA unit=bohr
-   10.683093 10.683093 10.683093 90.000000 90.000000 90.000000
-  ATOM  -1: X=0.00000000 Y=0.00000000 Z=0.00000000
-            MULT= 1          ISPLIT= 8
-  Ga         NPT=  781  R0=0.00005000 RMT=    2.0000   Z: 31.0
+    5.963131  5.963131  9.722374 90.000000 90.000000120.000000
+  ATOM  -1: X=0.33333333 Y=0.66666666 Z=0.50000000
+            MULT= 2          ISPLIT= 4
+        -1: X=0.66666667 Y=0.33333333 Z=0.00000000
+  Ga1        NPT=  781  R0=0.00005000 RMT=    1.9300   Z: 31.0
   LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
                        0.0000000 1.0000000 0.0000000
                        0.0000000 0.0000000 1.0000000
-  ATOM  -2: X=0.25100000 Y=0.25200000 Z=0.25300000
-            MULT= 1          ISPLIT= 8
-  As         NPT=  781  R0=0.00005000 RMT=    2.0000   Z: 33.0
+  ATOM  -2: X=0.33333333 Y=0.66666666 Z=0.87639300
+            MULT= 2          ISPLIT= 4
+        -2: X=0.66666667 Y=0.33333333 Z=0.37639300
+  N 1        NPT=  781  R0=0.00010000 RMT=    1.5000   Z:  7.0
   LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
                        0.0000000 1.0000000 0.0000000
                        0.0000000 0.0000000 1.0000000
-     1      NUMBER OF SYMMETRY OPERATIONS
+    12      NUMBER OF SYMMETRY OPERATIONS
    1 0 0 0.00000000
    0 1 0 0.00000000
    0 0 1 0.00000000
          1
+  ...
   ```
-  It is the best to get the file from a repository [BerryPI/tutorials/tutorial3/GaAs1/GaAs1.struct](https://github.com/spichardo/BerryPI/blob/master/tutorials/tutorial3/GaAs1/GaAs1.struct) and modify `ATOM  -2: X=0.25100000 Y=0.25200000 Z=0.25300000`, since some spaces may not be correctly displayed above. We intend to displace As and give it the least symmetric displacement from ideal `1/4 1/4 1/4`. This will give us a maximum flexibility in the choice of a displacement vector later.
+  It is the best to get the file from a repository [BerryPI/tutorials/tutorial4/GaN-W/GaN-W.struct](https://github.com/spichardo/BerryPI/blob/master/tutorials/tutorial4/GaN-W/GaN-W.struct). Here the lattice parameters as well as atomic positions are fully optimized.
 
 2. Initialize calculation
 
- `init_lapw -b -vxc 5 -rkmax 7 -numk 800`
+ `init_lapw -b -vxc 5 -rkmax 7 -numk 300`
+
+ Here we opt for LDA exchange-correlation functional and the resultant `8x8x4` k-mesh, which is dense enough for the purpose of this calculations.
 
 3. Edit the structure file _GaAs1.struct_
 
