@@ -4,7 +4,7 @@ Here we compute the polarization difference between wurtzite (W) and zinc-blende
 Ps = P(ZB) - P(W)
 ```
 
-![Wirtzite structure of GaN](https://github.com/spichardo/BerryPI/wiki/GaN-W.PNG)
+![Wirtzite structure of GaN](https://github.com/spichardo/BerryPI/tree/master/wiki/GaN-W.PNG)
 
 ### Wurtzite GaN
 
