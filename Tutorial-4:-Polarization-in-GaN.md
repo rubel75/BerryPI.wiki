@@ -1,10 +1,11 @@
-Here we compute the polarization difference between wurtzite (W) and zinc-blende (ZB) structure of GaN. This polarization difference is responsible for the presence of a build-in electric field in heterostructures of group-III nitrides.
+Here we compute the polarization difference between wurtzite (W) and zinc-blende (ZB) structure of GaN. This polarization difference is responsible for the presence of a build-in electric field in heterostructures of group-III nitrides. The two structures (wurtzite and zinc-blende) are shown below.
 
+![Wirtzite structure of GaN](https://github.com/spichardo/BerryPI/raw/master/wiki/GaN-W.PNG)![Wirtzite structure of GaN](https://github.com/spichardo/BerryPI/raw/master/wiki/GaN-ZB.PNG)
+
+Our basic steps will include obtaining SCF electron density for these structures followed by calculation of polarization and their subsequent difference
 ```
 Ps = P(ZB) - P(W)
 ```
-
-![Wirtzite structure of GaN](../GaN-W.PNG)
 
 ### Wurtzite GaN
 
