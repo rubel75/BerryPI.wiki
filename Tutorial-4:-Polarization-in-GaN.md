@@ -4,6 +4,8 @@ Here we compute the polarization difference between wurtzite (W) and zinc-blende
 Ps = P(ZB) - P(W)
 ```
 
+![Wirtzite structure of GaN](https://github.com/spichardo/BerryPI/wiki/GaN-W.PNG)
+
 ### Wurtzite GaN
 
 Here we perform calculation of a Born effective charge in GaAs.
