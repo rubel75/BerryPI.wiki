@@ -2,4 +2,4 @@ Welcome to the BerryPI wiki!
 
 * [Manual](https://github.com/spichardo/BerryPI/wiki/Manual)
 * Tutorials
- - abc
+ - [Effective charge in GaAs](https://github.com/spichardo/BerryPI/wiki/Tutorial-3:-Non-orthogonal-lattice-vectors) (non orthogonal lattice vectors)
