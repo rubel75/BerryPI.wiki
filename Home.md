@@ -7,6 +7,6 @@ Welcome to the BerryPI wiki!
 
 * Tutorials
  - [Spontaneous polarization in perovskite BaTiO3](https://github.com/spichardo/BerryPI/tree/master/tutorials/tutorial1)
- - [Born Effective Charges in GaAs](https://github.com/spichardo/BerryPI/tree/master/tutorials/tutorial2) (supercell)
+ - [Born Effective charge in GaAs](https://github.com/spichardo/BerryPI/tree/master/tutorials/tutorial2) (supercell)
  - [Born Effective charge in GaAs](https://github.com/spichardo/BerryPI/wiki/Tutorial-3:-Non-orthogonal-lattice-vectors) (non orthogonal lattice vectors)
  - [Spontaneous polarization in GaN](https://github.com/spichardo/BerryPI/wiki/Tutorial-4:-Polarization-in-GaN )
