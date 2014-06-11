@@ -1,7 +1,3 @@
-### EXECUTION:
-***
-
-
 Run non spin-polarized calculation with 6x6x4 k-mesh
 
 `$ berrypi -k6:6:4`
