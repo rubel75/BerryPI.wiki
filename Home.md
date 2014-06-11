@@ -1,6 +1,6 @@
 Welcome to the BerryPI wiki!
 
-* [Manual](https://github.com/spichardo/BerryPI/wiki/Manual)
+* Manual
  - [Files description](https://github.com/spichardo/BerryPI/wiki/File-description)
  - [Installation](https://github.com/spichardo/BerryPI/wiki/Installation)
  - [Execution](https://github.com/spichardo/BerryPI/wiki/Execution)
