@@ -34,4 +34,4 @@ Download BerryPI using one of the following methods
 * [WIEN2k](http://www.wien2k.at) (tested against 13.1 Release 25 June 2013)
 * [WIEN2WANNIER](http://www.ifp.tuwien.ac.at/forschung/arbeitsgruppen/cms/software-download/wien2wannier) (tested against v1.0-beta2)
 * Python (tested against 2.7.4)
-* NumPy (tested against 1.6.2)
+* NumPy (tested against 1.6.2 & 1.9.2)
