@@ -163,7 +163,7 @@ Now we can switch to another work directory _GaN-ZB_
   =======================================================================================
   ...
   ``` 
- This result can be quote puzzling, since we would expect the polarization to vanish in the ZB structure for symmetry reasons. The explanation is provided by David Vanderbilt and R. D. King-Smith [Phys. Rev. B 48, 4442 (1993)](http://dx.doi.org/10.1103/PhysRevB.48.4442), Sec. III.E.
+ This result can be quite puzzling, since we would expect the polarization to vanish in the ZB structure for symmetry reasons. The explanation is provided by David Vanderbilt and R. D. King-Smith [Phys. Rev. B 48, 4442 (1993)](http://dx.doi.org/10.1103/PhysRevB.48.4442), Sec. III.E.
 
 ### Polarization difference
 
