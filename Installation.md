@@ -21,7 +21,7 @@ Download BerryPI using one of the following methods
 ### Manual Installation:
 
 * Open config.py in a text editor
-  - Change DEFAULT_BIN_PATH to your BerryPI root directory (Ex: DEFAULT_BIN_PATH='~/share/BerryPI/')
+  - Change DEFAULT_BIN_PATH to your BerryPI root directory (Ex: DEFAULT_BIN_PATH='~/share/BerryPI')
   - Change DEFAULT_PYTHON_PATH to your Python 2.7 root directory (Ex: DEFAULT_PYTHON_PATH='/usr/bin/python2.7')
 
 * Open .bashrc in a text editor
