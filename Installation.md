@@ -31,7 +31,7 @@ Download BerryPI using one of the following methods
 
 
 ### Dependencies
-* [WIEN2k](http://www.wien2k.at) (tested against 13.1 Release 25 June 2013)
-* [WIEN2WANNIER](http://www.ifp.tuwien.ac.at/forschung/arbeitsgruppen/cms/software-download/wien2wannier) (tested against v1.0-beta2)
+* [WIEN2k](http://www.wien2k.at) (tested against 14.2 Release 15/10/2014)
+* [WIEN2WANNIER](http://www.ifp.tuwien.ac.at/forschung/arbeitsgruppen/cms/software-download/wien2wannier) (now part of the Wien2k distribution)
 * Python (tested against 2.7.4)
 * NumPy (tested against 1.6.2 & 1.9.2)
