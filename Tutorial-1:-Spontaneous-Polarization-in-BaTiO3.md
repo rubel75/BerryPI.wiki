@@ -103,22 +103,53 @@ TOTAL POLARIZATION (C/m2)          both   [-9.964856e-12, -1.791366e-13,  3.1190
  It is tempting to interpret the results as the presence of spontaneous polarization in Z-direction of the magnitude 0.31 C/m2. However this conclusion is premature at this point, since any observable polarization is a difference with respect to a reference structure (in our case, the centrosymmetric structure).
 
 
-5. Perform a similar run for the displacement of As by -0.001 along the Z-axis
- * Copy case: `cp -r ../GaAs1 ../GaAs2; cd ../GaAs2`
- * Rename files: `rename_files GaAs1 GaAs2`
- * Edit structure file _GaAs2.struct_:
+5. Next we proceed with the case lambda0 (centrosymmetric). The structure file is located in `../BerryPI/tutorials/tutorial1/lambda0`. The head of the file _lambda0.struct_ is shown below
+  ```
+BaTiO3min                                                                      
+P                            4 99 P4mm                                         
+             RELA                                                              
+  7.547566  7.547566  7.626934 90.000000 90.000000 90.000000                   
+ATOM  -1: X=0.00000000 Y=0.00000000 Z=0.00000000
+          MULT= 1          ISPLIT=-2
+Ba1        NPT=  781  R0=0.00001000 RMT=    2.5000   Z:  56.00000              
+LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
+                     0.0000000 1.0000000 0.0000000
+                     0.0000000 0.0000000 1.0000000
+ATOM  -2: X=0.50000000 Y=0.50000000 Z=0.50000000
+          MULT= 1          ISPLIT=-2
+Ti1        NPT=  781  R0=0.00005000 RMT=    1.6400   Z:  22.00000              
+LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
+                     0.0000000 1.0000000 0.0000000
+                     0.0000000 0.0000000 1.0000000
+ATOM  -3: X=0.50000000 Y=0.50000000 Z=0.00000000
+          MULT= 1          ISPLIT=-2
+O 1        NPT=  781  R0=0.00010000 RMT=    1.5400   Z:   8.00000              
+LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
+                     0.0000000 1.0000000 0.0000000
+                     0.0000000 0.0000000 1.0000000
+ATOM  -4: X=0.50000000 Y=0.00000000 Z=0.50000000
+          MULT= 2          ISPLIT= 8
+      -4: X=0.00000000 Y=0.50000000 Z=0.50000000
+O 2        NPT=  781  R0=0.00010000 RMT=    1.5400   Z:   8.00000              
+LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
+                     0.0000000 1.0000000 0.0000000
+                     0.0000000 0.0000000 1.0000000
+   8      NUMBER OF SYMMETRY OPERATIONS
+...
+  ```
+ Note Z-coordinates of atoms that correspond to the centrosymmetric positions and the symmetry operations are identical (!) to the lambda1 case, in spite of a higher symmetry of the lambda0 structure. It is done intentionally to keep both calculations as identically as possible. If we let Wien2k realize the inversion symmetry, it will switch to the "real" mode and the electronic phase will disappear.
 
-   ```
-   ...
-   ATOM  -2: X=0.25000000 Y=0.25000000 Z=0.24900000
-   ...
-   ```
-   Alternatively, you can get the file at [BerryPI/tutorials/tutorial3/GaAs2/GaAs2.struct](https://github.com/spichardo/BerryPI/blob/master/tutorials/tutorial3/GaAs2/GaAs2.struct)
- * Restore k-mesh: `x kgen` with 800 points (shifted)
- * Reinitialize the electron density: `x dstart`
- * Run SCF cycle: `rm *scf; rm *broy*; run_lapw`
- * Run BerryPI: `berrypi -k 6:6:6`
- * Results of the calculation are
+6. Now we need to perform polarization calculation for this structure. In order to preserve settings, the following commands are executed, presumably you are still located in `../BerryPI/tutorials/tutorial1/lambda1` directory 
+
+ `cp * ../lambda0`  # Copy all files from lambda1 to lambda0 directory
+
+ `cd ../lambda0`  # Change the current directory to lambda0
+
+ `rm lambda1.struct`  # Remove the lambda1.struct file
+
+ `rename_files lambda1 lambda0`  # Rename all lambda1.* files to lambda0.* files
+
+ `x kgen`  # Restore original k-mesh taking into account the symmetry with 230 k-points (Shifted)
 
     ```
     ...
