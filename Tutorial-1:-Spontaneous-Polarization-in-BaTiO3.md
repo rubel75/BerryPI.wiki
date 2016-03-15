@@ -209,9 +209,9 @@ TOTAL POLARIZATION (C/m2)          both   [ 9.914590e-15,  1.266654e-14,  1.2063
 8. Spontaneous polarization is obtained by taking a difference in polarization between P(lambda1) and P(lambda0)
  ```
   Ps = [-9.964856e-12, -1.791366e-13,  3.119048e-01] -
-            [ 9.914590e-15,  1.266654e-14,  1.206398e-12]
-          = [0.0,  0.0,   0.312] C/m2
+       [ 9.914590e-15,  1.266654e-14,  1.206398e-12]
+     = [0.0,  0.0,   0.312] C/m2
  ```
- 
+ It should be noted that calculations are sometimes affected by "pi"-wrapping artefacts that result in spurious result. The reason is that the computer cannot distinguish between +pi and -pi in the 2pi circle. It is therefore advised to perform a calculation for an intermediate step (lambda0.5) that corresponds to interpolated coordinates between lambda0 and lambda1 structures. If no artefacts are present, the obtained value of Ps will be one-half of the value determined above. Users are encouraged to perform similar check for this tutorial.
 
 Note: completed using WIEN2k 14.1, BerryPI 1.3.3, Python 2.7.3, Numpy 1.9.2
