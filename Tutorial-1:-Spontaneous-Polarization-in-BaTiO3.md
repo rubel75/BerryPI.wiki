@@ -1,6 +1,6 @@
 ### Spontaneous Polarization in BaTiO3
 
-BaTiO3 is a ferroelectric material that exhibits a spontaneous polarization. For the calculation of spontaneous polarization of BaTiO3 two reference structures has been chosen. One is tetragonal non-centrosymmetric (lambda1) where the atoms were moved from their equilibrium centrosymmetric positions in Z direction and another structure is a centrosymmetric structure.
+BaTiO3 is a ferroelectric material that exhibits a spontaneous polarization. For the calculation of spontaneous polarization of BaTiO3 two reference structures have been chosen. One is tetragonal non-centrosymmetric (lambda1), where the atoms are moved from their equilibrium centrosymmetric positions in Z direction, and another structure is a centrosymmetric structure.
 
 1. We begin with the low symmetry structure lambda1 (non-centrosymmetric). The structure file is located in `../BerryPI/tutorials/tutorial1/lambda1`. The head of the file _lambda1.struct_ is shown below
   ```
@@ -49,7 +49,7 @@ LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
 
  `run_lapw`
 
- You are welcome to specify additional convergence criteria using `-ec` and `-cc` flags. However, the experience shows that the polarization calculations are not very demanding in terms of the convergence.
+ You are welcome to specify additional convergence criteria using `-ec` and `-cc` flags. It is the user's responsibility to check the convergence with respect to the quantity of interest (polarization in this case). Laurence Marks's suggestion is to change TOT to FOR in `case.in2c` and then monitor :FCHECK in case.scfm, checking that the calculation is converged to some adequate level (perhaps 2.0 or better).
 
 
 4. Run BerryPI
@@ -100,7 +100,7 @@ TOTAL POLARIZATION (C/m2)          both   [-9.964856e-12, -1.791366e-13,  3.1190
 =======================================================================================
   ...
   ``` 
- It is tempting to interpret the results as the presence of spontaneous polarization in Z-direction of the magnitude 0.31 C/m2. However this conclusion is premature at this point, since any observable polarization is a difference with respect to a reference structure (in our case, the centrosymmetric structure).
+ It is tempting to interpret the results as the presence of a spontaneous polarization in Z-direction of the magnitude 0.31 C/m2. However this conclusion is premature at this point, since any observable polarization is a difference with respect to a reference structure (in our case, the centrosymmetric structure).
 
 
 5. Next we proceed with the case lambda0 (centrosymmetric). The structure file is located in `../BerryPI/tutorials/tutorial1/lambda0`. The head of the file _lambda0.struct_ is shown below
@@ -137,7 +137,7 @@ LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
    8      NUMBER OF SYMMETRY OPERATIONS
 ...
   ```
- Note Z-coordinates of atoms that correspond to the centrosymmetric positions and the symmetry operations are identical (!) to the lambda1 case, in spite of a higher symmetry of the lambda0 structure. It is done intentionally to keep both calculations as identically as possible. If we let Wien2k realize the inversion symmetry, it will switch to the "real" mode and the electronic phase will disappear.
+ Note Z-coordinates of atoms that correspond to the centrosymmetric positions. The symmetry operations are identical (!) to the lambda1 case, in spite of a higher symmetry of the lambda0 structure. It is done intentionally to keep both calculations as identically as possible. If we let Wien2k realize the inversion symmetry, it will switch to the "real" mode and the electronic phase will disappear.
 
 6. Now we need to perform polarization calculation for this structure. In order to preserve settings, the following commands are executed, presumably you are still located in `../BerryPI/tutorials/tutorial1/lambda1` directory 
 
@@ -149,9 +149,9 @@ LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
 
  `rename_files lambda1 lambda0`  # Rename all lambda1.* files to lambda0.* files
 
- `x kgen`  # Restore original k-mesh taking into account the symmetry with 230 k-points (Shifted)
+ `x kgen`  # Restore original k-mesh taking into account the symmetry with 230 k-points (shifted)
 
- `x dstart`  # Initialize the electron density according to new structure
+ `x dstart`  # Initialize the electron density for the new structure
 
  `run_lapw`  # Perform standard SCF calculation
 
@@ -204,7 +204,7 @@ TOTAL POLARIZATION (C/m2)          both   [ 9.914590e-15,  1.266654e-14,  1.2063
 =======================================================================================
 ...
  ```
-   Here we deal with a situation where the electronic phase is computed for the **primitive** lattice vectors, whereas the ionic phase is computed for the **conventional** lattice. This situation is not _yet_ properly handled by BerryPI. Some manual work is required.
+
 
 8. Spontaneous polarization is obtained by taking a difference in polarization between P(lambda1) and P(lambda0)
  ```
@@ -213,5 +213,7 @@ TOTAL POLARIZATION (C/m2)          both   [ 9.914590e-15,  1.266654e-14,  1.2063
      = [0.0,  0.0,   0.312] C/m2
  ```
  It should be noted that calculations are sometimes affected by "pi"-wrapping artefacts that result in spurious result. The reason is that the computer cannot distinguish between +pi and -pi in the 2pi circle. It is therefore advised to perform a calculation for an intermediate step (lambda0.5) that corresponds to interpolated coordinates between lambda0 and lambda1 structures. If no artefacts are present, the obtained value of Ps will be one-half of the value determined above. Users are encouraged to perform similar check for this tutorial.
+
+ Here we deal with a structure where the lattice vectors are mutually orthogonal (all angles are 90 deg). In this case the electronic and ionic phases are additive, so do the polarizations. However, this is generally not a case, since the electronic polarization is computed in k-space and the ionic component is evaluated in the real space. Both sets of lattice vectors generally do not coincide and more manual work is required to transform the results into the common coordinate system (see Tutorial 3).
 
 Note: completed using WIEN2k 14.1, BerryPI 1.3.3, Python 2.7.3, Numpy 1.9.2
