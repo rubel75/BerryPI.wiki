@@ -3,7 +3,6 @@
 For the calculation of spontaneous polarization of BaTiO3 two reference structures has been chosen. One is tetragonal non-centrosymmetric (lambda1) where the atoms were moved from their equilibrium centrosymmetric positions in Z direction and another structure is a centrosymmetric structure.
 
 1. We begin with the low symmetry structure lambda1 (non-centrosymmetric). The structure file is located in `../BerryPI/tutorials/tutorial1/lambda1`. The head of the file _lambda1.struct_ is shown below
-
   ```
 BaTiO3min                                                                      
 P                            4 99 P4mm                                         
@@ -37,66 +36,74 @@ LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
    8      NUMBER OF SYMMETRY OPERATIONS
 ...
   ```
-  Note Z-coordinates of atoms that deviate from ``ideal''
+  Note Z-coordinates of atoms that deviate from "ideal" centrosymmetric positions.
 
 2. Initialize calculation
 
- `init_lapw -b -vxc 5 -rkmax 7 -numk 800`
+ `init_lapw -b -vxc 13 -ecut -6 -numk 230`
 
-3. Edit the structure file _GaAs1.struct_
+ This should produce a k-mesh of 6x6x6.
 
- Introduce a displacement of +0.001 fractional units along Z-axis
-  ```
-  ...
-  ATOM  -2: X=0.25000000 Y=0.25000000 Z=0.25100000
-  ...
-  ```
-  Alternatively, you can get the file at [BerryPI/tutorials/tutorial3/GaAs1/GaAs1.struct](https://github.com/spichardo/BerryPI/blob/master/tutorials/tutorial3/GaAs1/GaAs1.struct)
 
-4. Initialize the electron density only
-
- `x dstart`
-
- (!) Do not rerun `init_lapw` as it may realize a higher symmetry. The intention is to keep symmetry unchanged between subsequent runs.
-
-5. Run SCF sycle
+3. Run SCF sycle
 
  `run_lapw`
 
-6. Run BerryPI
+ You are welcome to specify additional convergence criteria using `-ec` and `-cc` flags. However, the experience shows that the polarization calculations are not very demanding in terms of the convergence.
+
+
+4. Run BerryPI
 
  `berrypi -k 6:6:6`
+
+ Here we use the same k-mesh density as in the SCF calculation. It does not have to be that way. The density can be increased and tested for convergence. However, the experience shows that the polarization converges rapidly with increasing k-mesh.
 
  The results of the calculation are
 
   ```
   ...
   CALCULATION OF ELECTRONIC POLARIZATION
-  =======================================================================================
-  Value                           |  spin   |    dir(1)    |    dir(2)    |    dir(3)
-  ---------------------------------------------------------------------------------------
-  Berry phase (rad) [-pi ... +pi]    sp(1)  [-1.611000e+00, -1.611000e+00, -1.503032e+00]
-  Berry phase (rad)                  up+dn  [-3.222001e+00, -3.222001e+00, -3.006064e+00]
-  Berry phase (rad) [-pi ... +pi]    up+dn  [ 3.061185e+00,  3.061185e+00, -3.006064e+00]
-  Electronic polarization (C/m2)     sp(1)  [ 9.769755e-01,  9.769755e-01, -9.593836e-01]
-  =======================================================================================
+=======================================================================================
+Value                           |  spin   |    dir(1)    |    dir(2)    |    dir(3)
+---------------------------------------------------------------------------------------
+Berry phase (rad) [-pi ... +pi]    sp(1)  [-3.149704e-11, -5.662171e-13,  1.526306e+00]
+Berry phase (rad)                  up+dn  [-6.299408e-11, -1.132434e-12,  3.052611e+00]
+Berry phase (rad) [-pi ... +pi]    up+dn  [-6.299408e-11, -1.132434e-12,  3.052611e+00]
+Electronic polarization (C/m2)     sp(1)  [-9.964856e-12, -1.791366e-13,  4.879618e-01]
+=======================================================================================
 
-  CALCULATION OF IONIC POLARIZATION
-  =======================================================================================
-  Elem.|  Fractional coord.  |  spin |valence|    dir(1)    |    dir(2)    |    dir(3)
-  ---------------------------------------------------------------------------------------
-                                            +------------ Ionic phase (rad) ------------+
-  Ga  (0.0000, 0.0000, 0.0000)  sp(1) 13.00 [ 0.000000e+00,  0.000000e+00,  0.000000e+00]
-  As  (0.2500, 0.2500, 0.2510)  sp(1) 15.00 [ 2.356194e+01,  2.356194e+01,  2.365619e+01]
-  ---------------------------------------------------------------------------------------
-  Total ionic phase (rad)       sp(1)       [ 2.356194e+01,  2.356194e+01,  2.365619e+01]
-  Total ionic phase wrap. (rad) sp(1)       [-1.570796e+00, -1.570796e+00, -1.476549e+00]
-  Ionic polarization (C/m2)     sp(1)       [-5.013188e-01, -5.013188e-01, -4.712397e-01]
-  =======================================================================================
+CALCULATION OF IONIC POLARIZATION
+=======================================================================================
+Elem.|  Fractional coord.  |  spin | Zion |    dir(1)    |    dir(2)    |    dir(3)
+---------------------------------------------------------------------------------------
+                                          +------------ Ionic phase (rad) ------------+
+Ba  (0.0000, 0.0000, 0.0000)  sp(1) 10.00 [ 0.000000e+00,  0.000000e+00,  0.000000e+00]
+Ti  (0.5000, 0.5000, 0.5152)  sp(1) 12.00 [ 3.769911e+01,  3.769911e+01,  3.884323e+01]
+ O  (0.5000, 0.5000, 0.9736)  sp(1)  6.00 [ 1.884956e+01,  1.884956e+01,  3.670240e+01]
+ O  (0.5000, 0.0000, 0.4834)  sp(1)  6.00 [ 1.884956e+01,  0.000000e+00,  1.822516e+01]
+ O  (0.0000, 0.5000, 0.4834)  sp(1)  6.00 [ 0.000000e+00,  1.884956e+01,  1.822516e+01]
+---------------------------------------------------------------------------------------
+Total ionic phase (rad)       sp(1)       [ 7.539822e+01,  7.539822e+01,  1.119960e+02]
+Total ionic phase wrap. (rad) sp(1)       [ 0.000000e+00,  0.000000e+00, -1.101384e+00]
+Ionic polarization (C/m2)     sp(1)       [ 0.000000e+00,  0.000000e+00, -1.760570e-01]
+=======================================================================================
+
+SUMMARY OF POLARIZATION CALCULATION
+=======================================================================================
+Value                           |  spin   |    dir(1)    |    dir(2)    |    dir(3)
+---------------------------------------------------------------------------------------
+Electronic polarization (C/m2)     sp(1)  [-9.964856e-12, -1.791366e-13,  4.879618e-01]
+Ionic polarization (C/m2)          sp(1)  [ 0.000000e+00,  0.000000e+00, -1.760570e-01]
+Tot. spin polariz.=Pion+Pel (C/m2) sp(1)  [-9.964856e-12, -1.791366e-13,  3.119048e-01]
+---------------------------------------------------------------------------------------
+TOTAL POLARIZATION (C/m2)          both   [-9.964856e-12, -1.791366e-13,  3.119048e-01]
+=======================================================================================
   ...
   ``` 
+ It is tempting to interpret the results as the presence of spontaneous polarization in Z-direction of the magnitude 0.31 C/m2. However this conclusion is premature at this point, since any observable polarization is a difference with respect to a reference structure (in our case, the centrosymmetric structure).
 
-7. Perform a similar run for the displacement of As by -0.001 along the Z-axis
+
+5. Perform a similar run for the displacement of As by -0.001 along the Z-axis
  * Copy case: `cp -r ../GaAs1 ../GaAs2; cd ../GaAs2`
  * Rename files: `rename_files GaAs1 GaAs2`
  * Edit structure file _GaAs2.struct_:
