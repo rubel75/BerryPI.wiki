@@ -2,32 +2,42 @@
 
 For the calculation of spontaneous polarization of BaTiO3 two reference structures has been chosen. One is tetragonal non-centrosymmetric (lambda1) where the atoms were moved from their equilibrium centrosymmetric positions in Z direction and another structure is a centrosymmetric structure.
 
-1. Creating a template structure file _GaAs1.struct_
+1. We begin with the low symmetry structure lambda1 (non-centrosymmetric). The structure file is located in `../BerryPI/tutorials/tutorial1/lambda1`. The head of the file _lambda1.struct_ is shown below
 
   ```
-  GaAs
-  F   LATTICE,NONEQUIV.ATOMS:  2
-  MODE OF CALC=RELA unit=bohr
-   10.683093 10.683093 10.683093 90.000000 90.000000 90.000000
-  ATOM  -1: X=0.00000000 Y=0.00000000 Z=0.00000000
-            MULT= 1          ISPLIT= 8
-  Ga         NPT=  781  R0=0.00005000 RMT=    2.0000   Z: 31.0
-  LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
-                       0.0000000 1.0000000 0.0000000
-                       0.0000000 0.0000000 1.0000000
-  ATOM  -2: X=0.25100000 Y=0.25200000 Z=0.25300000
-            MULT= 1          ISPLIT= 8
-  As         NPT=  781  R0=0.00005000 RMT=    2.0000   Z: 33.0
-  LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
-                       0.0000000 1.0000000 0.0000000
-                       0.0000000 0.0000000 1.0000000
-     1      NUMBER OF SYMMETRY OPERATIONS
-   1 0 0 0.00000000
-   0 1 0 0.00000000
-   0 0 1 0.00000000
-         1
+BaTiO3min                                                                      
+P                            4 99 P4mm                                         
+             RELA                                                              
+  7.547566  7.547566  7.626934 90.000000 90.000000 90.000000                   
+ATOM  -1: X=0.00000000 Y=0.00000000 Z=0.00000000
+          MULT= 1          ISPLIT=-2
+Ba1        NPT=  781  R0=0.00001000 RMT=    2.5000   Z:  56.00000              
+LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
+                     0.0000000 1.0000000 0.0000000
+                     0.0000000 0.0000000 1.0000000
+ATOM  -2: X=0.50000000 Y=0.50000000 Z=0.51517436
+          MULT= 1          ISPLIT=-2
+Ti1        NPT=  781  R0=0.00005000 RMT=    1.6400   Z:  22.00000              
+LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
+                     0.0000000 1.0000000 0.0000000
+                     0.0000000 0.0000000 1.0000000
+ATOM  -3: X=0.50000000 Y=0.50000000 Z=0.97356131
+          MULT= 1          ISPLIT=-2
+O 1        NPT=  781  R0=0.00010000 RMT=    1.5400   Z:   8.00000              
+LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
+                     0.0000000 1.0000000 0.0000000
+                     0.0000000 0.0000000 1.0000000
+ATOM  -4: X=0.50000000 Y=0.00000000 Z=0.48343742
+          MULT= 2          ISPLIT= 8
+      -4: X=0.00000000 Y=0.50000000 Z=0.48343742
+O 2        NPT=  781  R0=0.00010000 RMT=    1.5400   Z:   8.00000              
+LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
+                     0.0000000 1.0000000 0.0000000
+                     0.0000000 0.0000000 1.0000000
+   8      NUMBER OF SYMMETRY OPERATIONS
+...
   ```
-  It is the best to get the file from a repository [BerryPI/tutorials/tutorial3/GaAs1/GaAs1.struct](https://github.com/spichardo/BerryPI/blob/master/tutorials/tutorial3/GaAs1/GaAs1.struct) and modify `ATOM  -2: X=0.25100000 Y=0.25200000 Z=0.25300000`, since some spaces may not be correctly displayed above. We intend to displace As and give it the least symmetric displacement from ideal `1/4 1/4 1/4`. This will give us a maximum flexibility in the choice of a displacement vector later.
+  Note Z-coordinates of atoms that deviate from ``ideal''
 
 2. Initialize calculation
 
