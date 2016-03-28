@@ -216,4 +216,19 @@ TOTAL POLARIZATION (C/m2)          both   [ 9.914590e-15,  1.266654e-14,  1.2063
 
  Here we deal with a structure where the lattice vectors are mutually orthogonal (all angles are 90 deg). In this case the electronic and ionic phases are additive, so do the polarizations. However, this is generally not a case, since the electronic polarization is computed in k-space and the ionic component is evaluated in the real space. Both sets of lattice vectors generally do not coincide and more manual work is required to transform the results into the common coordinate system (see Tutorial 3).
 
+Results of convergence tests:
+
+| RKmax | k-mesh in SCF | k-mesh in BerryPI | -ec        | -cc   | :FCHECK | Ps (C/m2)    |
+| ----- | ------------- | ----------------- | ---------- | ----- | ------- | ------------ |
+|  6    | 6x6x6         | 6x6x6             | 0.001      | no    |  1.05   | 3.112792e-01 |
+|  7    | 6x6x6         | 6x6x6             | 0.001      | no    | -8.66   | 3.121672e-01 |
+|  7    | 6x6x6         | 6x6x6             | 0.0001     | no    |  1.92   | 3.120008e-01 |
+|  7    | 6x6x6         | 6x6x6             | 0.0001     | 0.001 |  0.17   | 3.120284e-01 |
+|  7    | 6x6x6         | 4x4x4             | 0.0001     | 0.001 |  0.17   | 3.090667e-01 |
+|  7    | 6x6x6         | 2x2x2             | 0.0001     | 0.001 |  0.17   | 3.081526e-01 |
+|  7    | 6x6x6         | 1x1x1             | 0.0001     | 0.001 |  0.17   | 3.086679e-01 |
+|  7    | 6x6x6         | 8x8x8             | 0.0001     | 0.001 |  0.17   | 3.134040e-01 |
+|  7    | 6x6x6         | 10x10x10          | 0.0001     | 0.001 |  0.17   |  |
+|  7    | 6x6x6         | 12x12x12          | 0.0001     | 0.001 |  0.17   |  |
+
 Note: completed using WIEN2k 14.1, BerryPI 1.3.3, Python 2.7.3, Numpy 1.9.2
