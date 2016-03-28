@@ -49,7 +49,7 @@ LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
 
  `run_lapw`
 
- You are welcome to specify additional convergence criteria using `-ec` and `-cc` flags. It is the user's responsibility to check the convergence with respect to the quantity of interest (polarization in this case). Laurence Marks's suggestion is to change TOT to FOR in `case.in2c` and then monitor :FCHECK in case.scfm, checking that the calculation is converged to some adequate level (perhaps 2.0 or better).
+ You are welcome to specify additional convergence criteria using `-ec` and `-cc` flags. It is the user's responsibility to check the convergence with respect to the quantity of interest (polarization in this case). Laurence Marks's suggestion is to change TOT to FOR in `case.in2c` and then monitor :FCHECK in case.scfm, checking that the calculation is converged to some adequate level (perhaps 2.0 or better). More details on convergence studies can be found at the end of this tutorial.
 
 
 4. Run BerryPI
