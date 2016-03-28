@@ -235,4 +235,6 @@ Results of convergence tests:
 |  7    | 6x6x6         | 14x14x14          | 0.0001     | 0.001 |  0.17   | 3.146237e-01 |
 |  7    | 6x6x6         | 16x16x16          | 0.0001     | 0.001 |  0.17   | 3.147647e-01 |
 
+Calculations in the table above were performed using identical structure file `lambda1.struct`. It is important to perform full relaxation of internal degrees of freedom, since inaccuracy in atomic positions will directly influence the value of polarization.
+
 Note: completed using WIEN2k 14.1, BerryPI 1.3.3, Python 2.7.3, Numpy 1.9.2
