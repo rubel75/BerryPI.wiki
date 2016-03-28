@@ -234,6 +234,7 @@ Results of convergence tests:
 |  7    | 6x6x6         | 12x12x12          | 0.0001     | 0.001 |  0.17   | 3.144094e-01 |
 |  7    | 6x6x6         | 14x14x14          | 0.0001     | 0.001 |  0.17   | 3.146237e-01 |
 |  7    | 6x6x6         | 16x16x16          | 0.0001     | 0.001 |  0.17   | 3.147647e-01 |
+|  8    | 6x6x6         | 16x16x16          | 0.0001     | 0.001 | -0.45   | 3.147154e-01 |
 
 Calculations in the table above were performed using identical structure file `lambda1.struct`. It is important to perform full relaxation of internal degrees of freedom, since inaccuracy in atomic positions will directly influence the value of polarization.
 
