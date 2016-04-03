@@ -1,6 +1,6 @@
 ### Spontaneous Polarization in BaTiO3
 
-BaTiO3 is a ferroelectric material that exhibits a spontaneous polarization. For the calculation of spontaneous polarization of BaTiO3 two reference structures have been chosen. One is tetragonal non-centrosymmetric (lambda1), where the atoms are moved from their equilibrium centrosymmetric positions in Z direction, and another structure is a centrosymmetric structure.
+BaTiO3 is a ferroelectric material that exhibits a spontaneous polarization. For the calculation of spontaneous polarization of BaTiO3 two reference structures have been chosen. One is tetragonal non-centrosymmetric (lambda1), where the atoms are displaced from their equilibrium centrosymmetric positions in Z direction, and another structure is a centrosymmetric structure.
 
 1. We begin with the low symmetry structure lambda1 (non-centrosymmetric). The structure file is located in `../BerryPI/tutorials/tutorial1/lambda1`. The head of the file _lambda1.struct_ is shown below
   ```
