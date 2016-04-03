@@ -42,7 +42,7 @@ LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
 
  `init_lapw -b -vxc 13 -ecut -6 -numk 230`
 
- This should produce a k-mesh of 6x6x6.
+ This should produce a k-mesh of 6x6x6. More details on sensitivity of the result to convergence parameters can be found at the end of this tutorial.
 
 
 3. Run SCF sycle
