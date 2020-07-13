@@ -1,11 +1,11 @@
 Welcome to the BerryPI wiki!
 
-* Manual
+### Manual
  - [Files description](https://github.com/spichardo/BerryPI/wiki/File-description)
  - [Installation](https://github.com/spichardo/BerryPI/wiki/Installation)
  - [Execution](https://github.com/spichardo/BerryPI/wiki/Execution)
 
-* Tutorials
+### Tutorials
  - [Spontaneous polarization in perovskite BaTiO3](https://github.com/spichardo/BerryPI/wiki/Tutorial-1:-Spontaneous-Polarization-in-BaTiO3)
  - [Born Effective charge in GaAs](https://github.com/spichardo/BerryPI/tree/master/tutorials/tutorial2) (supercell)
  - [Born Effective charge in GaAs](https://github.com/spichardo/BerryPI/wiki/Tutorial-3:-Non-orthogonal-lattice-vectors) (non orthogonal lattice vectors)
