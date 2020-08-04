@@ -22,6 +22,6 @@ Compute Berry phase along a specific k-path (loop) given in the case.klist file.
 
 `$ berrypi -w`
 
-Enable parallel calculation where it run `x lapw1 -p`, `x lapwso -p` and `x w2w -p` in parallel mode. It implies that you have .machines file prepared according to Wien2k documentation
+Enable parallel calculation where it run `x lapw1 -p`, `x lapwso -p` and `x w2w -p` in parallel mode. It implies that you have `.machines` file prepared according to Wien2k documentation
 
 `$ berrypi -p -k6:6:4`
