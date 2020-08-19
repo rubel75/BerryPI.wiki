@@ -25,3 +25,7 @@ Compute Berry phase along a specific k-path (loop) given in the case.klist file.
 Enable parallel calculation where it run `x lapw1 -p`, `x lapwso -p` and `x w2w -p` in parallel mode. It implies that you have `.machines` file prepared according to Wien2k documentation
 
 `$ berrypi -p -k6:6:4`
+
+Weyl point - calculation of Chern number using Wloop.in input file
+
+`$ python WloopPHI.py Wloop.in [-s] [-o]`
