@@ -4,7 +4,7 @@ In this tutorial, we calculate the chirality of Weyl points (using ```WIEN2K``` 
 
 The steps are shown below:
 
-1. <ins>Construct a structure file using ```w2web```:</ins>
+1. Construct a structure file using ```w2web```:
 
  Generate the input structure file for TaAs using the ```w2web``` interface, the makestruct utility or from a cif file. The following lattice parameters for TaAs were used: a = b = 3.436 &#197;; c = 11.640 &#197; and angles α = β = γ = 90&#176;. TaAs crystallizes in a body-centered-tetragonal structure with space group I4 1 md (No. 109). The unit cell contains 2 non-equivalent atoms with fractional coordinates Ta (0, 0, 0.75), and As(0, 0, 0.1677).
  
@@ -72,11 +72,12 @@ The steps are shown below:
     
     ![Crystal structure of TaAs](https://github.com/spichardo/BerryPI/raw/master/wiki/TaAs/TaAs_ChernNumber.jpg)
     
-    <span style="color: red"><ins>NOTE:</ins> This result is calculated using smallest loop shown in BZ, and it covered only one Weyl point.<span>
-    
+**NOTES:**
 
-The obtained result agrees with the previous study by Hongming Weng _et al._ [Phys. Rev. X 5, 011029 (2015)](https://doi.org/10.1103/PhysRevX.5.011029).
+* This result is calculated using smallest loop shown in BZ, and it covered only one Weyl point.
 
-<span style="color: red"><ins>NOTE:</ins> completed using WIEN2k 19.1, WIEN2WANNIER 2.0, BerryPI 1.4.0, Python 2.7.15, Numpy 1.14.3.<span>
+* The obtained result agrees with the previous study by Hongming Weng _et al._ [Phys. Rev. X 5, 011029 (2015)](https://doi.org/10.1103/PhysRevX.5.011029).
 
-<span style="color: red"><ins>NOTE:</ins> Does not work with Python 3.*<span>
+* completed using WIEN2k 19.1, WIEN2WANNIER 2.0, BerryPI 1.4.0, Python 2.7.15, Numpy 1.14.3.
+
+* At present, WloopPHI does not work with Python 3.*
