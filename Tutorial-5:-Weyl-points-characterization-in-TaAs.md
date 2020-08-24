@@ -1,6 +1,6 @@
 In this tutorial, we calculate the chirality of Weyl points (using ```WIEN2K``` density functional package) present in the TaAs by constructing a small loop in _k_ space (or Wilson loop) around the Weyl point. The entire procedure will be done by ```WloopPHI``` code. ```WloopPHI``` is a python code that calculates the Berry phase along each Wilson loop. For the calculatio of Berry phase it uses the ```BerryPI```code implemented in ```WIEN2k```. The crystal structure and  Brillouin zone (BZ) of TaAs is shown below.
 
-![Crystal structure of TaAs](TaAs.jpg)
+![Crystal structure of TaAs](https://github.com/spichardo/BerryPI/tree/master/wiki/TaAs/TaAs.jpg)
 
 The steps are shown below:
 
@@ -28,7 +28,7 @@ The steps are shown below:
  
 6. Calculate the band structure to help locate band crossings for potential Weyl points. Generate a ```Γ−Σ−S−Z−N−Γ−Z−X−Γ``` _k_ path with 600 intermediate points using XCrysDen, and save the k point list to a file ```case.klist_band``` (here the case is TaAs, so the file name is TaAs.klist_band). Afterward, check the ```case.klist_band``` for entries like ```“******”``` that show a problem with format. If this formatting error appears, the number of points on the path needs to be reduced.
 
- ![Crystal structure of TaAs](Xcrysden_screenshot.jpg)
+ ![Crystal structure of TaAs](https://github.com/spichardo/BerryPI/tree/master/wiki/TaAs/Xcrysden_screenshot.jpg)
 
 7. Recalculate the eigenvalues on the _k_ path selected.
 
@@ -42,11 +42,11 @@ The steps are shown below:
 
 9. Plot the band structures without SOC and with SOC. For obtaining band structure data without SOC one has to run spaghetti program without -so option (```x spaghetti```) after the command ```x lapw1 -band``` and save the data for plotting. There is a small gap of a few meV in the vicinity of the Weyl points because our path does not intersect the band crossing precisely.
 
- ![Crystal structure of TaAs](BS.jpg)
+ ![Crystal structure of TaAs](https://github.com/spichardo/BerryPI/tree/master/wiki/TaAs/TaAsBS.jpg)
 
  <span style="color: red"><ins>NOTE:</ins> To calculate the exact band crossing with SOC one has to define the _k_ path away from the high symmetry point and try to locate the band crossing. For example, we tried to locate the band crossing along Z-N and the result is shown below. The expected Weyl points are shown by black dot and the band structure is calculated along the path K1 to K2 shown by red dashed line. To precisely calculate the band crossing the K1 and K2 is further shrinked to K1' and K2' (blue color).<span>
  
- ![Crystal structure of TaAs](BandCrossing.jpg)
+ ![Crystal structure of TaAs](https://github.com/spichardo/BerryPI/tree/master/wiki/TaAs/TaAsBandCrossing.jpg)
     
 10. To calculate the Chern number associated with the Weyl point, make an input file for the ```WloopPHI.py code```. For TaAs, the input file is given below:
    
@@ -70,7 +70,7 @@ The steps are shown below:
 12. Plot the data from PHI.dat and calculate the Chern number using
     $$C = \frac{1}{2\pi} unwrap[\phi(k_{fin} - \phi(k_{init})].$$
     
-    ![Crystal structure of TaAs](ChernNumber.jpg)
+    ![Crystal structure of TaAs](https://github.com/spichardo/BerryPI/tree/master/wiki/TaAs/TaAs_ChernNumber.jpg)
     
     <span style="color: red"><ins>NOTE:</ins> This result is calculated using smallest loop shown in BZ, and it covered only one Weyl point.<span>
     
