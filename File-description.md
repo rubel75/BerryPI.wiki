@@ -35,8 +35,3 @@
 
    Includes the necessary classes to carry out the remaining
    calculations at the end of the automation run
-
-* **init.sh**
-
-   Used to automate the install process.
-   Can install Python 2.7.4 and Numpy 1.6.2.
