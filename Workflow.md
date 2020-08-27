@@ -54,6 +54,8 @@ read case.inc
 calculate ionic polarization
 |
 add ionic and electronic polarization
+|
+write case.outputberry
 ```
 
   Files created: `case.outputberry`
