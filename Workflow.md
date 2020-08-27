@@ -27,9 +27,17 @@ read case.scf2 file
 write_inwf -mode MMN -bands 1 XX
 (generate case.inwf)
 |
+write_win
+(generate case.win)
+|
 BerryPI/win2nnkp.py case
 (generate case.nnkp)
 |
+create case.fermi
+(put a dummy Fermi energy 0.0 inside to make w2w happy; the actual value is irrelevant)
+|
+x w2w
+(generate case.mmn)
 ```
 
   Files created: `case.outputberry`
