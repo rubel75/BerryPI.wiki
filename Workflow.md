@@ -22,7 +22,8 @@ x lapw2 -fermi
 (get occupancy for bands)
 |
 read case.scf2 file
-(determine the range of occupied bands [1, XX] unless specified as -b1:XX as a berrypi option)
+(determine the range of occupied bands [1, XX] 
+unless specified as -b1:XX as a berrypi option)
 |
 write_inwf -mode MMN -bands 1 XX
 (generate case.inwf)
@@ -34,10 +35,25 @@ BerryPI/win2nnkp.py case
 (generate case.nnkp)
 |
 create case.fermi
-(put a dummy Fermi energy 0.0 inside to make w2w happy; the actual value is irrelevant)
+(put a dummy Fermi energy 0.0 inside to make w2w happy; 
+the actual value is irrelevant)
 |
 x w2w
 (generate case.mmn)
+|
+read case.mmn
+(compute Berry phase based on overlap matrix 
+elements in case.mmn and the associated electronic polarization)
+|
+read case.struct
+(lattice type, lattice vectors, atomic position, Znucl)
+|
+read case.inc
+(core charge for atoms)
+|
+calculate ionic polarization
+|
+add ionic and electronic polarization
 ```
 
   Files created: `case.outputberry`
