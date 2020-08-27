@@ -5,7 +5,8 @@ The purpose of this section is to explain internal workflow of BerryPI. Details 
 ```
 berrypi -k4:4:4
 |
-
+Checking prerequisite files
+(case.struct, case.inc)
 ```
 
   Files created: `case.outputberry`
