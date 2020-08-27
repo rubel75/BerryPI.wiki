@@ -4,6 +4,7 @@ Welcome to the BerryPI wiki!
  - [Files description](https://github.com/spichardo/BerryPI/wiki/File-description)
  - [Installation](https://github.com/spichardo/BerryPI/wiki/Installation)
  - [Execution](https://github.com/spichardo/BerryPI/wiki/Execution)
+ - [Workflow](https://github.com/spichardo/BerryPI/wiki/Workflow)
 
 ### Tutorials
  - [Spontaneous polarization in perovskite BaTiO3](https://github.com/spichardo/BerryPI/wiki/Tutorial-1:-Spontaneous-Polarization-in-BaTiO3)
