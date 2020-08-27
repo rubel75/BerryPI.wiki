@@ -4,4 +4,8 @@ The purpose of this section is to explain internal workflow of BerryPI. Details 
 
 ```
 berrypi -k4:4:4
+|
+
 ```
+
+  Files created: `case.outputberry`
