@@ -5,7 +5,7 @@ Download BerryPI using one of the following methods
 - `wget https://github.com/spichardo/BerryPI/archive/master.zip`
 - `cd ${WIENROOT}; git clone https://github.com/spichardo/BerryPI.git`
 
-### Automated Installation
+### Installation
 * Extract BerryPI out of ZIP compression (Ex: `unzip master.zip`, `tar -xzvf master.zip`)
 * Open BerryPI/config.py in a text editor
   - Change DEFAULT_BIN_PATH to your BerryPI root directory (Ex: DEFAULT_BIN_PATH='/path/to/BerryPI')
