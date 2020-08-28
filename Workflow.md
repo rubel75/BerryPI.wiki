@@ -28,7 +28,7 @@ unless specified as -b1:XX as a berrypi option)
 write_inwf -mode MMN -bands 1 XX
 (generate case.inwf)
 |
-write_win
+write_win -band nofile
 (generate case.win)
 |
 BerryPI/win2nnkp.py case
