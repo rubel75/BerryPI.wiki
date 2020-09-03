@@ -22,9 +22,9 @@ Spin-polarized calculation with an additional orbital potential (no need for -s 
 
 `$ berrypi -o -k6:6:4`
 
-Compute Berry phase along a specific k-path (loop) given in the case.klist file. It is used to characterize Weyl-points.
+Compute Berry phase along a specific k-path given in the `case.klist` file. It is used to characterize Weyl-points. This option must be combined with (-b XX:YY) to specify the band range and (-j) to enable spin-orbit coupling.
 
-`$ berrypi -w`
+`$ berrypi -j -w -b XX:YY`
 
 Enable parallel calculation where it run `x lapw1 -p`, `x lapwso -p` and `x w2w -p` in parallel mode. It implies that you have `.machines` file prepared according to Wien2k documentation
 
