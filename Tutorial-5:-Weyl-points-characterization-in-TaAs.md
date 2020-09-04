@@ -69,7 +69,7 @@ The steps are shown below:
     
 12. Plot the data from PHI.dat and calculate the Chern number using
     
-    `C = (1/2) * unwrap[phi(k_f) - phi(k_i)]`
+    `C = (1/2pi) * unwrap[phi(k_f) - phi(k_i)]`
     
     ![Crystal structure of TaAs](https://github.com/spichardo/BerryPI/raw/master/wiki/TaAs/TaAs_ChernNumber.jpg)
     
