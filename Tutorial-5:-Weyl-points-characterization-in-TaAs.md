@@ -48,10 +48,10 @@ The steps are shown below:
  
  ![Crystal structure of TaAs](https://github.com/spichardo/BerryPI/raw/master/wiki/TaAs/TaAsBandCrossing.jpg)
     
-10. To calculate the Chern number associated with the Weyl point, make an input file for the ```WloopPHI.py code```. For TaAs, the input file `Wloop.in` is given below:
+10. To calculate the Chern number associated with the Weyl point, make an input file for the `WloopPHI.py` code. For TaAs, the input file `Wloop.in` is given below:
    
     ```
-    /home/WIEN2k/TaAs
+    /path/to/your/TaAs
     91
     1:84
     &WloopCoordinate
@@ -63,7 +63,7 @@ The steps are shown below:
     
 11. Execute ```WloopPHI```
     
-    ```python WloopPHI.py Wloop.in [-s] [-o]```
+    ```python WloopPHI.py Wloop.in [-s]```
     
     This is the most computationally intensive part. The ```WloopPHI``` script automatically executes the BerryPI to calculate the Berry phase φ on the each Wilson loop alng the trajectory. The output data are written in the ```PHI.dat``` file.
     
