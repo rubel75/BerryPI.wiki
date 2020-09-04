@@ -63,7 +63,7 @@ The steps are shown below:
     
 11. Execute ```WloopPHI```
     
-    ```python WloopPHI.py Wloop.in [-s]```
+    ```python WloopPHI.py Wloop.in```
     
     This is the most computationally intensive part. The ```WloopPHI``` script automatically executes the BerryPI to calculate the Berry phase φ on the each Wilson loop alng the trajectory. The output data are written in the ```PHI.dat``` file.
     
