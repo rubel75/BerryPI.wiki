@@ -48,7 +48,7 @@ The steps are shown below:
  
  ![Crystal structure of TaAs](https://github.com/spichardo/BerryPI/raw/master/wiki/TaAs/TaAsBandCrossing.jpg)
     
-10. To calculate the Chern number associated with the Weyl point, make an input file for the ```WloopPHI.py code```. For TaAs, the input file is given below:
+10. To calculate the Chern number associated with the Weyl point, make an input file for the ```WloopPHI.py code```. For TaAs, the input file `Wloop.in` is given below:
    
     ```
     /home/WIEN2k/TaAs
