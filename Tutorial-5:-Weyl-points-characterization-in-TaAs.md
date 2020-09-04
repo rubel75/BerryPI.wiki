@@ -68,7 +68,8 @@ The steps are shown below:
     This is the most computationally intensive part. The ```WloopPHI``` script automatically executes the BerryPI to calculate the Berry phase φ on the each Wilson loop alng the trajectory. The output data are written in the ```PHI.dat``` file.
     
 12. Plot the data from PHI.dat and calculate the Chern number using
-    $$C = \frac{1}{2\pi} unwrap[\phi(k_{fin} - \phi(k_{init})].$$
+    
+    `C = (1/2) * unwrap[phi(k_f) - phi(k_i)]`
     
     ![Crystal structure of TaAs](https://github.com/spichardo/BerryPI/raw/master/wiki/TaAs/TaAs_ChernNumber.jpg)
     
