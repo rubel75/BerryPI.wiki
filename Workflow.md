@@ -18,7 +18,7 @@ cp case.klist case.klist_w90
 x lapw1
 (get wavefunctions)
 |
-x lapw2 -fermi
+x lapw2 -fermi -in1orig
 (get occupancy for bands)
 |
 read case.scf2 file
