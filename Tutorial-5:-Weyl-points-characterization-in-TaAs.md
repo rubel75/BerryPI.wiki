@@ -1,4 +1,4 @@
-In this tutorial, we calculate the chirality of Weyl points (using ```WIEN2K``` density functional package) present in the TaAs by constructing a small loop in _k_ space (or Wilson loop) around the Weyl point. The entire procedure will be done by ```WloopPHI``` code. ```WloopPHI``` is a python code that calculates the Berry phase along each Wilson loop. For the calculatio of Berry phase it uses the ```BerryPI```code implemented in ```WIEN2k```. The crystal structure and  Brillouin zone (BZ) of TaAs is shown below.
+In this tutorial, we calculate the chirality of Weyl points (using `WIEN2K` density functional package) present in the TaAs by constructing a small loop in _k_ space (or Wilson loop) around the Weyl point. The entire procedure will be done by ```WloopPHI``` code. ```WloopPHI``` is a python code that calculates the Berry phase along each Wilson loop. For the calculation of Berry phase it uses the `BerryPI` code implemented in ```WIEN2k```. The crystal structure and  Brillouin zone (BZ) of TaAs is shown below.
 
 ![Crystal structure of TaAs](https://github.com/spichardo/BerryPI/raw/master/wiki/TaAs/TaAs.jpg)
 
