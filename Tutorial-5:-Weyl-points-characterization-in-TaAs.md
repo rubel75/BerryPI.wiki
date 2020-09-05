@@ -65,11 +65,24 @@ The steps are shown below:
     
     ```python $BERRYPI_PATH/WloopPHI.py Wloop.in```
     
-    This is the most computationally intensive part. The ```WloopPHI``` script automatically executes the BerryPI to calculate the Berry phase φ on the each Wilson loop alng the trajectory. The output data are written in the ```PHI.dat``` file.
+    This is the most computationally intensive part. The `WloopPHI` script automatically executes the BerryPI to calculate the Berry phase φ on the each Wilson loop along the trajectory. The output data are written in the `PHI.dat` file.
+    ```
+    # Loop (z)       BerryPhase(BP)   BP(-/+pi wrap)   BP(unwrap)
+    1.00000          0.00000          0.00000          0.00000
+    0.98889          0.00712          0.00712          0.00113
+    0.97778          0.01377          0.01377          0.00219
+    0.96667          0.02049          0.02049          0.00326
+    0.95556          0.02738          0.02738          0.00436
+    0.94444          0.03465          0.03465          0.00552
+    0.93333          0.04236          0.04236          0.00674
+    0.92222          0.05027          0.05027          0.00800
+    0.91111          0.05911          0.05911          0.00941
+    ...
+    ```
     
-12. Plot the data from PHI.dat and calculate the Chern number using
+12. Plot the data from `PHI.dat` and calculate the Chern number using
     
-    `C = (1/2pi) * unwrap[phi(k_f) - phi(k_i)]`
+    `C = (1/2pi) * unwrap[φ(k_f) - φ(k_i)]`
     
     ![Crystal structure of TaAs](https://github.com/spichardo/BerryPI/raw/master/wiki/TaAs/TaAs_ChernNumber.jpg)
     
