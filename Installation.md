@@ -15,5 +15,5 @@ To update BerryPI using one of the following methods:
 ### Dependencies
 * [WIEN2k](http://www.wien2k.at) (tested against v19.2)
 * [WIEN2WANNIER](http://www.ifp.tuwien.ac.at/forschung/arbeitsgruppen/cms/software-download/wien2wannier) (now part of the Wien2k distribution)
-* Python (tested against 2.7.4)
-* NumPy (tested against 1.6.2 & 1.9.2)
+* Python (tested against 2.7.14)
+* NumPy (tested against 1.16.0)
