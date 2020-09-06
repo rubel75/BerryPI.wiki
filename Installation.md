@@ -8,7 +8,7 @@ To update BerryPI using one of the following methods:
 - `wget https://github.com/spichardo/BerryPI/archive/master.zip` and extract BerryPI out of ZIP compression (Ex: `unzip master.zip`, `tar -xzvf master.zip`). Replace the content of `${WIENROOT}/SRC_BerryPI/BerryPI`
 
 ### Installation
-* Extract BerryPI out of ZIP compression (Ex: `unzip master.zip`, `tar -xzvf master.zip`)
+
 * Open .bashrc in a text editor
   - Add the line 'alias berrypi="python ${WIENROOT}/SRC_BerryPI/BerryPI/berrypi"'
 
