@@ -1,19 +1,16 @@
 ### Download the package
 
-Download BerryPI using one of the following methods
-- Download BerryPI off the Github repository via 'Download ZIP'
-- `wget https://github.com/spichardo/BerryPI/archive/master.zip`
-- `cd ${WIENROOT}; git clone https://github.com/spichardo/BerryPI.git`
+Starting with version WIEN2k v14, BerryPI is included and can be found in `${WIENROOT}/SRC_BerryPI/BerryPI`
+
+To update BerryPI using one of the following methods:
+- `cd ${WIENROOT/SRC_BerryPI}; git clone https://github.com/spichardo/BerryPI.git` (prefered)
+- Download BerryPI off the Github repository via 'Download ZIP' and extract BerryPI out of ZIP compression (Ex: `unzip master.zip`, `tar -xzvf master.zip`). Replace the content of `${WIENROOT}/SRC_BerryPI/BerryPI`
+- `wget https://github.com/spichardo/BerryPI/archive/master.zip` and extract BerryPI out of ZIP compression (Ex: `unzip master.zip`, `tar -xzvf master.zip`). Replace the content of `${WIENROOT}/SRC_BerryPI/BerryPI`
 
 ### Installation
 * Extract BerryPI out of ZIP compression (Ex: `unzip master.zip`, `tar -xzvf master.zip`)
-* Open BerryPI/config.py in a text editor
-  - Change DEFAULT_BIN_PATH to your BerryPI root directory (Ex: DEFAULT_BIN_PATH='/path/to/BerryPI')
-  - Change DEFAULT_PYTHON_PATH to your Python 2.7 root directory (Ex: DEFAULT_PYTHON_PATH='/path/to/your/python2.7')
 * Open .bashrc in a text editor
-  - Add the line 'export BERRYPI_PATH= *Insert the same path you used in config.py for DEFAULT_BIN_PATH*'
-  - Add the line 'export BERRYPI_PYTHON= *Insert the same path you used in config.py for DEFAULT_PYTHON_PATH*'
-  - Add the line 'alias berrypi="${BERRYPI_PYTHON} ${BERRYPI_PATH}/berrypi"'
+  - Add the line 'alias berrypi="python ${WIENROOT}/SRC_BerryPI/BerryPI/berrypi"'
 
 ### Dependencies
 * [WIEN2k](http://www.wien2k.at) (tested against v19.2)
