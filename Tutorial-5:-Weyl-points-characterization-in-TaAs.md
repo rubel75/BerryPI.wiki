@@ -67,7 +67,7 @@ The steps are shown below:
     
     ```python $WIENROOT/SRC_BerryPI/BerryPI/WloopPHI.py Wloop.in```
     
-    This is the most computationally intensive part. The `WloopPHI` script automatically executes the BerryPI to calculate the Berry phase φ on the each Wilson loop along the trajectory. The output data are written in the `PHI.dat` file.
+    This is the most computationally intensive part. The `WloopPHI` script automatically executes the BerryPI to calculate the Berry phase `φ` on the each Wilson loop along the trajectory. The output data are written in the `PHI.dat` file.
     ```
     # Loop (z)       BerryPhase(BP)   BP(-/+pi wrap)   BP(unwrap)
     1.00000          0.00000          0.00000          0.00000
