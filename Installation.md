@@ -3,7 +3,14 @@
 Starting with version WIEN2k v14, BerryPI is included and can be found in `${WIENROOT}/SRC_BerryPI/BerryPI`
 
 To update BerryPI using one of the following methods:
-- `cd ${WIENROOT/SRC_BerryPI}; git clone https://github.com/spichardo/BerryPI.git` (prefered)
+- Preferred via GitHub
+
+  `cd ${WIENROOT/SRC_BerryPI}`
+
+  `mv BerryPI BerryPI-YYYY-MM-DD`
+
+  `git clone https://github.com/spichardo/BerryPI.git`
+
 - Download BerryPI off the Github repository via 'Download ZIP' and extract BerryPI out of ZIP compression (Ex: `unzip master.zip`, `tar -xzvf master.zip`). Replace the content of `${WIENROOT}/SRC_BerryPI/BerryPI`
 - `wget https://github.com/spichardo/BerryPI/archive/master.zip` and extract BerryPI out of ZIP compression (Ex: `unzip master.zip`, `tar -xzvf master.zip`). Replace the content of `${WIENROOT}/SRC_BerryPI/BerryPI`
 
@@ -12,6 +19,7 @@ To update BerryPI using one of the following methods:
 * Open .bashrc in a text editor
   - Add the line 'alias berrypi="python ${WIENROOT}/SRC_BerryPI/BerryPI/berrypi"'
 * For python 3.X compatibility
+
   ```cp ${WIENROOT}/SRC_BerryPI/BerryPI/utils/write_inwf_lapw ${WIENROOT}```
 
 ### Dependencies
