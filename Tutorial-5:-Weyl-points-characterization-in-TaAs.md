@@ -63,9 +63,9 @@ The steps are shown below:
     END
     ```
     
-11. Execute `WloopPHI`. The variable `$BERRYPI_PATH` should point to your local BerryPI installation folder (typically `$WIENROOT/SRC_BerryPI/BerryPI/`, for example `/path/to/WIEN2k_19.2/SRC_BerryPI/BerryPI/`).
+11. Execute `WloopPHI`. The variable `$WIENROOT` should point to your local WIEN2k installation folder (for example `/your/path/to/WIEN2k_19.2`).
     
-    ```python $BERRYPI_PATH/WloopPHI.py Wloop.in```
+    ```python $WIENROOT/SRC_BerryPI/BerryPI/WloopPHI.py Wloop.in```
     
     This is the most computationally intensive part. The `WloopPHI` script automatically executes the BerryPI to calculate the Berry phase φ on the each Wilson loop along the trajectory. The output data are written in the `PHI.dat` file.
     ```
