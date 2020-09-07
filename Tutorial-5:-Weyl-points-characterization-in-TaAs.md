@@ -53,7 +53,6 @@ The steps are shown below:
 10. To calculate the Chern number associated with the Weyl point, make an input file for the `WloopPHI.py` code. For TaAs, the input file `Wloop.in` is given below:
    
     ```
-    /path/to/your/TaAs
     91
     1:84
     &WloopCoordinate
@@ -62,6 +61,8 @@ The steps are shown below:
     0.2800 0.1500 1.0000 ; 0.2800 0.1500 0.0000
     END
     ```
+
+    Here `91` is the number of Wilson loops along the trajectory, `1:84` is the range of bands included in calculation of Berry phase, `0.2500 0.0000 1.0000 ; 0.2500 0.0000 0.0000` are initial and final (after semicolon) coordinates of _k_ points that form a Wilson loop. BerryPI will automatically connect the first and last points to form a loop in _k_ space.
     
 11. Execute `WloopPHI`. The variable `$WIENROOT` should point to your local WIEN2k installation folder (for example `/your/path/to/WIEN2k_19.2`).
     
