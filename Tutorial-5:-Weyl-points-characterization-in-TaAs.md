@@ -94,6 +94,4 @@ The steps are shown below:
 
 * The obtained result agrees with the previous study by Hongming Weng _et al._ [Phys. Rev. X 5, 011029 (2015)](https://doi.org/10.1103/PhysRevX.5.011029).
 
-* completed using WIEN2k 19.1, WIEN2WANNIER 2.0, BerryPI 1.4.0, Python 2.7.15, Numpy 1.14.3.
-
-* At present, WloopPHI does not work with Python 3.*
+* completed using WIEN2k 19.2, BerryPI Sep 7 2020, Python 2.7.15 or 3.7, Numpy 1.16.0
