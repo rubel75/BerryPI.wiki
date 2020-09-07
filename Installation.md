@@ -11,6 +11,8 @@ To update BerryPI using one of the following methods:
 
 * Open .bashrc in a text editor
   - Add the line 'alias berrypi="python ${WIENROOT}/SRC_BerryPI/BerryPI/berrypi"'
+* For python 3.X compatibility
+  ```cp ${WIENROOT}/SRC_BerryPI/BerryPI/utils/write_inwf_lapw ${WIENROOT}```
 
 ### Dependencies
 * [WIEN2k](http://www.wien2k.at) (tested against v19.2)
