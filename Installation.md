@@ -2,17 +2,18 @@
 
 Starting with version WIEN2k v14, BerryPI is included and can be found in `${WIENROOT}/SRC_BerryPI/BerryPI`
 
-To update BerryPI usie one of the following methods:
-- Preferred via GitHub
+To update BerryPI use one of the following methods:
 
-  `cd ${WIENROOT/SRC_BerryPI}`
+* Preferred via GitHub
+  ```
+  cd ${WIENROOT/SRC_BerryPI}
+  mv BerryPI BerryPI-YYYY-MM-DD`
+  git clone https://github.com/spichardo/BerryPI.git
+  ```
 
-  `mv BerryPI BerryPI-YYYY-MM-DD`
+* Download BerryPI off the Github repository via 'Download ZIP' and extract BerryPI out of ZIP compression (Ex: `unzip master.zip`, `tar -xzvf master.zip`). Replace the content of `${WIENROOT}/SRC_BerryPI/BerryPI`
 
-  `git clone https://github.com/spichardo/BerryPI.git`
-
-- Download BerryPI off the Github repository via 'Download ZIP' and extract BerryPI out of ZIP compression (Ex: `unzip master.zip`, `tar -xzvf master.zip`). Replace the content of `${WIENROOT}/SRC_BerryPI/BerryPI`
-- `wget https://github.com/spichardo/BerryPI/archive/master.zip` and extract BerryPI out of ZIP compression (Ex: `unzip master.zip`, `tar -xzvf master.zip`). Replace the content of `${WIENROOT}/SRC_BerryPI/BerryPI`
+* `wget https://github.com/spichardo/BerryPI/archive/master.zip` and extract BerryPI out of ZIP compression (Ex: `unzip master.zip`, `tar -xzvf master.zip`). Replace the content of `${WIENROOT}/SRC_BerryPI/BerryPI`
 
 ### Installation
 
