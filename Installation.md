@@ -2,7 +2,7 @@
 
 Starting with version WIEN2k v14, BerryPI is included and can be found in `${WIENROOT}/SRC_BerryPI/BerryPI`
 
-To update BerryPI using one of the following methods:
+To update BerryPI usie one of the following methods:
 - Preferred via GitHub
 
   `cd ${WIENROOT/SRC_BerryPI}`
