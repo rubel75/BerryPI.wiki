@@ -16,8 +16,14 @@ To update BerryPI using one of the following methods:
 
 ### Installation
 
-* Open .bashrc in a text editor
-  - Add the line `alias berrypi="python ${WIENROOT}/SRC_BerryPI/BerryPI/berrypi"`
+* Run the following commands
+
+  ```
+  cd ${WIENROOT}
+  ln -s SRC_BerryPI/BerryPI/berrypi berrypi
+  chmod u+x SRC_BerryPI/BerryPI/berrypi
+  ```
+
 * For python 3.X compatibility
 
   ```cp ${WIENROOT}/SRC_BerryPI/BerryPI/utils/write_inwf_lapw ${WIENROOT}```
