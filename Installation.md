@@ -6,7 +6,7 @@ To update BerryPI use one of the following methods:
 
 * Preferred via GitHub
   ```
-  cd ${WIENROOT/SRC_BerryPI}
+  cd ${WIENROOT}/SRC_BerryPI
   mv BerryPI BerryPI-YYYY-MM-DD`
   git clone https://github.com/spichardo/BerryPI.git
   ```
