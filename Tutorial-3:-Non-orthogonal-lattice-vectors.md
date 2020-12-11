@@ -168,7 +168,7 @@ Here we perform calculation of a Born effective charge in GaAs. When lattice ang
        = [-1.3649e-22  -1.3649e-22   1.3647e-22] (C/Bohr^2)
        = [-0.048741  -0.048741   0.048734] (C/m^2)
   ```
- Here `(0^2 + 5.341546^2 + 5.341546^2)^0.5 = 7.5541` Bohr is the length of real space lattice vectors (_a_, _b_, and _c_ have the same length).
+ Here `(0^2 + 5.341546^2 + 5.341546^2)^0.5 = 7.5541` Bohr is the length of real space _primitive_ lattice vectors (_a_, _b_, and _c_ have the same length).
 
 10. Convert the _dPel_ vector from primitive to **conventional** lattice coordinates using the following octave script:
   ```octave
