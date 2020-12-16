@@ -194,9 +194,9 @@ Total ionic phase wrap. (rad) sp(1)       [-1.570796e+00, -1.570796e+00, -1.6650
 
    It is an artefact related to 2*pi wrapping, and some manual correction is required.
 
-9. The phase of 2*pi needs to be subtracted from first and second components and added to the third component
+9. The phase of 2*pi needs to be subtracted from first and second components and added to the third component of
   ```
-Berry phase (rad) [-pi ... +pi]    up+dn  [-3.010348e+00, -3.010348e+00,  3.056869e+00]
+Berry phase (rad) [-pi ... +pi]    up+dn  [ 3.056875e+00,  3.056875e+00, -3.010334e+00]
   ```
   to achieve a smooth change in the electronic phase. Thus our phase (PSI) correction vector is
   ```
