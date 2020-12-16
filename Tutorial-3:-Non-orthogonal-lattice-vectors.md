@@ -253,6 +253,8 @@ dr = [0, 0, 0.251-0.249]*10.66309
    = [0, 0, 0.02137] bohr
    = [0, 0, 1.13065e-12] m
   ```
+  Here 10.66309 bohr is the length of conventional lattice vectors (see output below CALCULATION OF IONIC POLARIZATION section).
+
   Note: If conventional lattice vectors are not aligned with Cartesian coordinates, `dr` needs to be additionally converted to Cartesian!
 
 12. Finally, the effective charge is
