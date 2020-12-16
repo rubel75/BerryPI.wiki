@@ -238,24 +238,22 @@ Pel_correction = [0, 0,    -2.0052705] C/m2
 
 10. The total polarization difference between two structures including 2*pi wrapping correction is
   ```
-  dPtot = [3.3e-06, 3.3e-06, 1.9965093e+00]
-        + [0, 0, -2.0052705]
-        = [3.3e-06, 3.3e-06, -8.76115e-03] C/m2
+dPtot = [3.3e-06, 3.3e-06, 1.9965093e+00]
+      + [0, 0, -2.0052705]
+      = [3.3e-06, 3.3e-06, -8.76115e-03] C/m2
   ```
 
-11. Change in the position of As atom is
+11. Change in the position of As atom in **Cartesian** coordinates is
   ```
-dr(j) = sum_j [du(i)*R_cov(i,j)]
+dr(i) = sum_j [du(j)*R_conv(j,i)]
   ```
-  where `i,j = 1,2,3` are components of **conventional** lattice vectors. In WIEN2k all fractional coordinates are related to conventional (not primitive!) lattice vectors. For some (but not all!) lattices conventional and primitive lattices are the same. Here we find for the cubic lattice
+  where `i,j = 1,2,3` are components of conventional lattice vectors `R_conv` and `u` are fractional coordinates of the displaced atom. In WIEN2k all fractional coordinates are related to conventional (not primitive!) lattice vectors. For some (but not all!) lattices conventional and primitive lattices are the same. Here we find for the cubic lattice
   ```
 dr = [0, 0, 0.251-0.249]*10.66309
    = [0, 0, 0.02137] bohr
    = [0, 0, 1.13065e-12] m
   ```
   Here 10.66309 bohr is the length of conventional lattice vectors (see output below CALCULATION OF IONIC POLARIZATION section).
-
-  Note: If conventional lattice vectors are not aligned with Cartesian coordinates, `dr` needs to be additionally converted to Cartesian!
 
 12. Finally, the effective charge is
   ```
