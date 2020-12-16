@@ -238,7 +238,7 @@ Pel_correction = [0, 0,    -2.0052705] C/m2
 
 10. The total polarization difference between two structures including 2*pi wrapping correction is
   ```
-  dPtot = [3.3e-06, 3.3e-06, 1.9965093e+00] -
+  dPtot = [3.3e-06, 3.3e-06, 1.9965093e+00]
         + [0, 0, -2.0052705]
         = [3.3e-06, 3.3e-06, -8.76115e-03] C/m2
   ```
