@@ -1,6 +1,6 @@
 ### GaAs (2-atom basis)
 
-Here we perform calculation of a Born effective charge in GaAs. When lattice angles are not 90 deg, a complication arises due to the real space lattice vectors (used to express ionic polarization) being non-collinear with reciprocal space lattice vectors (used to express electronic polarization). As a result, you cannot simply add ionic and electronic polarizations. One needs to go through an additional step of a coordinate transformation (linear algebra) as shown below.
+Here we perform calculation of a Born effective charge in GaAs. When lattice angles are not 90 deg, a complication arises due to the real space conventional lattice vectors (used to express ionic polarization) being non-collinear with real space primitive lattice vectors (used to express electronic polarization). As a result, you cannot simply add ionic and electronic polarizations. BerryPI performs an additional transformation to Cartesian coordinates (linear algebra) as shown below.
 
 1. Creating a template structure file _GaAs1.struct_
 
