@@ -217,19 +217,19 @@ Pel_correction = [-1.41794035, -1.41794035,  1.41794035] C/m2
 % Electronic polarization vector in the primitive coord. system
 Pel = [-1.41794035  -1.41794035   1.41794035];
 % Primitive lattice vectors
-U = [-1.625727e-16,  5.341546e+00,  5.341546e+00
+Rpr = [-1.625727e-16,  5.341546e+00,  5.341546e+00
 5.341546e+00,  0.000000e+00,  5.341546e+00
 5.341546e+00,  5.341546e+00,  0.000000e+00];
 % New coordinate system (Cartesian)
-Upr = [1 0 0; 0 1 0; 0 0 1];
+Rcart = [1 0 0; 0 1 0; 0 0 1];
 % renormalize unit vectors
 for i = 1:3
-    U(i,:) = U(i,:)/norm(U(i,:));
-    Upr(i,:) = Upr(i,:)/norm(Upr(i,:));
+    Rcart(i,:) = Rcart(i,:)/norm(Rcart(i,:));
+    Rpr(i,:) = Rpr(i,:)/norm(Rpr(i,:));
 end
 % Vector Pel in the new (Cartesian) coord. system
 disp('Pelcart =');
-disp((Upr*(U'*Pel'))');
+disp((Rcart*(Rpr'*Pel'))');
   ```
   The resultant vector in the **Cartesian** coordinate system is
   ```
