@@ -200,7 +200,7 @@ Berry phase (rad) [-pi ... +pi]    up+dn  [ 3.056875e+00,  3.056875e+00, -3.0103
   ```
   to achieve a smooth change in the electronic phase. Thus our phase (PSI) correction vector is
   ```
-PSIel_correction = [-2*pi, -2*pi,  pi]
+PSIel_correction = [-2*pi, -2*pi,  2*pi]
   ```
   The associate electronic polarization correction is (for direction 1)
   ```
