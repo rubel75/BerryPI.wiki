@@ -57,52 +57,18 @@ Here we perform calculation of a Born effective charge in GaAs. When lattice ang
 
  `berrypi -k 6:6:6`
 
- The results of the calculation are
+ The results of the calculation with [0 .. +2pi] phase wrapping are
 
   ```
-CALCULATION OF ELECTRONIC POLARIZATION (primitive lattice coordinates)
-=======================================================================================
-Value                           |  spin   |    dir(1)    |    dir(2)    |    dir(3)
----------------------------------------------------------------------------------------
-Berry phase (rad) [-pi ... +pi]    sp(1)  [-1.613155e+00, -1.613155e+00, -1.505167e+00]
-Berry phase (rad)                  up+dn  [-3.226310e+00, -3.226310e+00, -3.010334e+00]
-Berry phase (rad) [-pi ... +pi]    up+dn  [ 3.056875e+00,  3.056875e+00, -3.010334e+00]
-Electronic polarization (C/m2)     sp(1)  [ 6.898534e-01,  6.898534e-01, -6.793503e-01]
-=======================================================================================
-
-The electronic polarization vector is presented in this coord. system:
-   dir(1) = [-1.625727e-16,  5.341546e+00,  5.341546e+00] bohr
-   dir(2) = [ 5.341546e+00,  0.000000e+00,  5.341546e+00] bohr
-   dir(3) = [ 5.341546e+00,  5.341546e+00,  0.000000e+00] bohr
-and will be transformed into Cartesian coordinates.
-
-CALCULATION OF IONIC POLARIZATION (conventional lattice coordinates)
-=======================================================================================
-Elem.|  Fractional coord.  |  spin | Zion |    dir(1)    |    dir(2)    |    dir(3)
----------------------------------------------------------------------------------------
-                                        +------------ Ionic phase (rad) ------------+
-Ga  (0.0000, 0.0000, 0.0000)  sp(1) 13.00 [ 0.000000e+00,  0.000000e+00,  0.000000e+00]
-As  (0.2500, 0.2500, 0.2510)  sp(1) 15.00 [ 2.356194e+01,  2.356194e+01,  2.365619e+01]
----------------------------------------------------------------------------------------
-Total ionic phase (rad)       sp(1)       [ 2.356194e+01,  2.356194e+01,  2.365619e+01]
-Total ionic phase wrap. (rad) sp(1)       [-1.570796e+00, -1.570796e+00, -1.476549e+00]
-Ionic polarization (C/m2)     sp(1)       [-5.013188e-01, -5.013188e-01, -4.712397e-01]
-=======================================================================================
-
-The ionic positions and associated polarization vector is presented in this coord. system:
-   dir(1) = [ 1.068309e+01,  0.000000e+00,  0.000000e+00] bohr
-   dir(2) = [ 0.000000e+00,  1.068309e+01,  0.000000e+00] bohr
-   dir(3) = [ 0.000000e+00,  0.000000e+00,  1.068309e+01] bohr
-
 SUMMARY OF POLARIZATION CALCULATION IN CARTESIAN COORDINATES
 =======================================================================================
 Value                           |  spin   |       X      |       Y      |       Z
 ---------------------------------------------------------------------------------------
-Electronic polarization (C/m2)     sp(1)  [ 7.426816e-03,  7.426816e-03,  9.756000e-01]
-Ionic polarization (C/m2)          sp(1)  [-5.013188e-01, -5.013188e-01, -4.712397e-01]
-Tot. spin polariz.=Pion+Pel (C/m2) sp(1)  [-4.938920e-01, -4.938920e-01,  5.043603e-01]
+Electronic polarization (C/m2)     sp(1)  [ 1.010064e+00,  1.010064e+00,  9.756000e-01]
+Ionic polarization (C/m2)          sp(1)  [ 1.503956e+00,  1.503956e+00,  1.534036e+00]
+Tot. spin polariz.=Pion+Pel (C/m2) sp(1)  [ 2.514021e+00,  2.514021e+00,  2.509636e+00]
 ---------------------------------------------------------------------------------------
-TOTAL POLARIZATION (C/m2)          both   [-4.938920e-01, -4.938920e-01,  5.043603e-01]
+TOTAL POLARIZATION (C/m2)          both   [ 2.514021e+00,  2.514021e+00,  2.509636e+00]
 =======================================================================================
   ``` 
 
@@ -121,64 +87,21 @@ TOTAL POLARIZATION (C/m2)          both   [-4.938920e-01, -4.938920e-01,  5.0436
  * Reinitialize the electron density: `x dstart`
  * Run SCF cycle: `rm *scf; rm *broy*; run_lapw`
  * Run BerryPI: `berrypi -k 6:6:6`
- * Results of the calculation are
+ * Results of the calculation with [0 .. +2pi] phase wrapping are
 
   ```
-CALCULATION OF ELECTRONIC POLARIZATION (primitive lattice coordinates)
-=======================================================================================
-Value                           |  spin   |    dir(1)    |    dir(2)    |    dir(3)
----------------------------------------------------------------------------------------
-Berry phase (rad) [-pi ... +pi]    sp(1)  [-1.505174e+00, -1.505174e+00, -1.613158e+00]
-Berry phase (rad)                  up+dn  [-3.010348e+00, -3.010348e+00, -3.226316e+00]
-Berry phase (rad) [-pi ... +pi]    up+dn  [-3.010348e+00, -3.010348e+00,  3.056869e+00]
-Electronic polarization (C/m2)     sp(1)  [-6.793535e-01, -6.793535e-01,  6.898520e-01]
-=======================================================================================
-
-The electronic polarization vector is presented in this coord. system:
-   dir(1) = [-1.625727e-16,  5.341546e+00,  5.341546e+00] bohr
-   dir(2) = [ 5.341546e+00,  0.000000e+00,  5.341546e+00] bohr
-   dir(3) = [ 5.341546e+00,  5.341546e+00,  0.000000e+00] bohr
-and will be transformed into Cartesian coordinates.
-
-CALCULATION OF IONIC POLARIZATION (conventional lattice coordinates)
-=======================================================================================
-Elem.|  Fractional coord.  |  spin | Zion |    dir(1)    |    dir(2)    |    dir(3)
----------------------------------------------------------------------------------------
-                                        +------------ Ionic phase (rad) ------------+
-Ga  (0.0000, 0.0000, 0.0000)  sp(1) 13.00 [ 0.000000e+00,  0.000000e+00,  0.000000e+00]
-As  (0.2500, 0.2500, 0.2490)  sp(1) 15.00 [ 2.356194e+01,  2.356194e+01,  2.346770e+01]
----------------------------------------------------------------------------------------
-Total ionic phase (rad)       sp(1)       [ 2.356194e+01,  2.356194e+01,  2.346770e+01]
-Total ionic phase wrap. (rad) sp(1)       [-1.570796e+00, -1.570796e+00, -1.665044e+00]
-Ionic polarization (C/m2)     sp(1)       [-5.013188e-01, -5.013188e-01, -5.313979e-01]
-=======================================================================================
-
-The ionic positions and associated polarization vector is presented in this coord. system:
-   dir(1) = [ 1.068309e+01,  0.000000e+00,  0.000000e+00] bohr
-   dir(2) = [ 0.000000e+00,  1.068309e+01,  0.000000e+00] bohr
-   dir(3) = [ 0.000000e+00,  0.000000e+00,  1.068309e+01] bohr
-
 SUMMARY OF POLARIZATION CALCULATION IN CARTESIAN COORDINATES
 =======================================================================================
 Value                           |  spin   |       X      |       Y      |       Z
 ---------------------------------------------------------------------------------------
-Electronic polarization (C/m2)     sp(1)  [ 7.423557e-03,  7.423557e-03, -9.607510e-01]
-Ionic polarization (C/m2)          sp(1)  [-5.013188e-01, -5.013188e-01, -5.313979e-01]
-Tot. spin polariz.=Pion+Pel (C/m2) sp(1)  [-4.938953e-01, -4.938953e-01, -1.492149e+00]
+Electronic polarization (C/m2)     sp(1)  [ 1.010061e+00,  1.010061e+00,  1.044524e+00]
+Ionic polarization (C/m2)          sp(1)  [ 1.503956e+00,  1.503956e+00,  1.473877e+00]
+Tot. spin polariz.=Pion+Pel (C/m2) sp(1)  [ 2.514018e+00,  2.514018e+00,  2.518402e+00]
 ---------------------------------------------------------------------------------------
-TOTAL POLARIZATION (C/m2)          both   [-4.938953e-01, -4.938953e-01, -1.492149e+00]
+TOTAL POLARIZATION (C/m2)          both   [ 2.514018e+00,  2.514018e+00,  2.518402e+00]
 =======================================================================================
    ```
-
-8. Total polarization difference
-  ```
-dPtot = Ptot(GaAs1) - Ptot(GaAs2)
-      = [-4.938920e-01, -4.938920e-01,  5.043603e-01]
-       -[-4.938953e-01, -4.938953e-01, -1.492149e+00]
-      = [ 3.3e-06,       3.3e-06,       1.9965093e+00] C/m2
-  ```
-
-  However, we cannot use `dPtot` directly to calculate `Z*`. Here we deal with a situation where the electronic phase "jumps" by almost 2*pi (it is too much for such a small change in atomic positions) between two structures
+   Please note that results are reported with [-pi .. +pi] and [0 .. +2pi] phase wrapping. Here we chose [0 .. +2pi] phase wrapping since [-pi .. +pi] wrapping leads to a situation where the electronic phase "jumps" by almost 2*pi (it is too much for such a small change in atomic positions) between two structures:
 
    ```
 Berry phase (rad) [-pi ... +pi]    up+dn  [ 3.056875e+00,  3.056875e+00, -3.010334e+00]
@@ -192,8 +115,18 @@ Total ionic phase wrap. (rad) sp(1)       [-1.570796e+00, -1.570796e+00, -1.4765
 Total ionic phase wrap. (rad) sp(1)       [-1.570796e+00, -1.570796e+00, -1.665044e+00]
    ```
 
-   It is an artefact related to 2*pi wrapping, and some manual correction is required.
+   It is an artefact related to 2*pi wrapping.
 
+
+8. Total polarization difference
+  ```
+dPtot = Ptot(GaAs1) - Ptot(GaAs2)
+      = [-4.938920e-01, -4.938920e-01,  5.043603e-01]
+       -[-4.938953e-01, -4.938953e-01, -1.492149e+00]
+      = [ 3.3e-06,       3.3e-06,       1.9965093e+00] C/m2
+  ```
+
+  
 9. The phase of 2*pi needs to be subtracted from first and second components and added to the third component of
   ```
 Berry phase (rad) [-pi ... +pi]    up+dn  [ 3.056875e+00,  3.056875e+00, -3.010334e+00]
