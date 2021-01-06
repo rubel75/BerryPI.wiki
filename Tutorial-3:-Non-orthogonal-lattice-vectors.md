@@ -153,7 +153,7 @@ Z*_As(3,3) = (Omega/e) * dPtot(3)/dr(3)
   ``` 
    Here the factor `(5.29177e-11)^3` accounts for the Bohr3 -> m3 units conversion.
 
-   Obtained result is remarkably close the the value of Z* = -2.185 found in tutorial 2 using the supercell. The negative sign indicates a more electronegative element. Other components of the effective charge tensor _Z*(i,j)_ (_i,j=1,2,3_) can be found in a similar way. For this particular structure, the symmetry implies identical diagonal components _Z*(i,i)_ and almost zero off-diagonal components _Z*(i,j)_. Eventually, the effective charge tensor takes the form
+   Obtained result is remarkably close the the value of Z* = -2.185 found in tutorial 2 using the supercell and also reproduces exactly the result of [Wang and Vanderbilt Phys. Rev. B 75, 115116 (2007)](ttps://doi.org/10.1103/PhysRevB.75.115116). The negative sign indicates a more electronegative element. Other components of the effective charge tensor _Z*(i,j)_ (_i,j=1,2,3_) can be found in a similar way. For this particular structure, the symmetry implies identical diagonal components _Z*(i,i)_ and almost zero off-diagonal components _Z*(i,j)_. Eventually, the effective charge tensor takes the form
   ```
           | -2.19  0     0    |
   Z*_As = |  0    -2.19  0    |
