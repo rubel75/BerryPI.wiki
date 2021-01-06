@@ -101,7 +101,7 @@ Tot. spin polariz.=Pion+Pel (C/m2) sp(1)  [ 2.514018e+00,  2.514018e+00,  2.5184
 TOTAL POLARIZATION (C/m2)          both   [ 2.514018e+00,  2.514018e+00,  2.518402e+00]
 =======================================================================================
    ```
-   Please note that results are reported with [-pi .. +pi] and [0 .. +2pi] phase wrapping. Here we chose [0 .. +2pi] phase wrapping since [-pi .. +pi] wrapping leads to a situation where the electronic phase "jumps" by almost 2*pi (it is too much for such a small change in atomic positions) between two structures:
+   Please note that BerryPI will output results with [-pi .. +pi] and [0 .. +2pi] phase wrapping. Here we chose [0 .. +2pi] phase wrapping since [-pi .. +pi] wrapping leads to a situation where the electronic phase "jumps" by almost 2*pi (it is too much for such a small change in atomic positions) between two structures:
 
    ```
 Berry phase (rad) [-pi ... +pi]    up+dn  [ 3.056875e+00,  3.056875e+00, -3.010334e+00]
