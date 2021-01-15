@@ -56,7 +56,7 @@ Let's create a work directory _GaN-W_
 
 4. Run BerryPI
 
- `berrypi -k 8:8:8`
+ `berrypi -k 8 8 8`
 
  The results of the calculation are
 
@@ -145,7 +145,7 @@ Now we can switch to another work directory _GaN-ZB_
 
 4. Run BerryPI
 
- `berrypi -k 8:8:8`
+ `berrypi -k 8 8 8`
 
  Here we keep k-mesh used for the Berry phase integration identical to the wurtzite case. The results of the calculation are
 
