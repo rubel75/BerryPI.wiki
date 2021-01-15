@@ -3,7 +3,7 @@ The purpose of this section is to explain internal workflow of BerryPI. Details 
 * Simplest case, 4x4x4 k mesh, no spin-polarization, no SOC, etc.
 
 ```
-berrypi -k4:4:4
+berrypi -k 4 4 4
 |
 Checking prerequisite files
 (case.struct, case.inc)
