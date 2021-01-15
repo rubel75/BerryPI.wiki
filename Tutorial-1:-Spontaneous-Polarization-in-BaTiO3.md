@@ -54,7 +54,7 @@ LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
 
 4. Run BerryPI
 
- `berrypi -k 6:6:6`
+ `berrypi -k 6 6 6`
 
  Here we use the same k-mesh density as in the SCF calculation. It does not have to be that way. The density can be increased and tested for convergence. However, the experience shows that the polarization converges rapidly with increasing k-mesh.
 
@@ -160,9 +160,9 @@ LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
 
 7. Run BerryPI
 
- `berrypi -k 6:6:6`
+ `berrypi -k 6 6 6`
 
- Once the calculation is completed the results will be outputed in the form
+ Once the calculation is completed the results will be outputted in the form
 
  ```
 ...
