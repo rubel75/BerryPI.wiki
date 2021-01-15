@@ -2,7 +2,7 @@ Run non spin-polarized calculation with 6x6x4 k-mesh
 
 `$ berrypi -k 6 6 4`
 
-Subsequent rerun of BerryPI in the same folder without changing k-mesh (skipping LAPW1)
+Subsequent rerun of BerryPI in the same folder without changing k-mesh skipping LAPW1 (and LAPWSO with -so option)
 
 `$ berrypi --skip-lapw`
 
