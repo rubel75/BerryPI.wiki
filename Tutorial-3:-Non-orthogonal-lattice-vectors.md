@@ -55,7 +55,7 @@ Here we perform calculation of a Born effective charge in GaAs. When lattice ang
 
 6. Run BerryPI
 
- `berrypi -k 6:6:6`
+ `berrypi -k 6 6 6`
 
  The results of the calculation with [0 .. +2pi] phase wrapping are
 
@@ -86,7 +86,7 @@ TOTAL POLARIZATION (C/m2)          both   [ 2.514021e+00,  2.514021e+00,  2.5096
  * Restore k-mesh: `x kgen` with 800 points (shifted)
  * Reinitialize the electron density: `x dstart`
  * Run SCF cycle: `rm *scf; rm *broy*; run_lapw`
- * Run BerryPI: `berrypi -k 6:6:6`
+ * Run BerryPI: `berrypi -k 6 6 6`
  * Results of the calculation with [0 .. +2pi] phase wrapping are
 
   ```
