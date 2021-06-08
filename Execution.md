@@ -32,4 +32,4 @@ Enable parallel calculation where it run `x lapw1 -p`, `x lapwso -p` and `x w2w 
 
 Weyl point - calculation of Chern number using Wloop.in input file (spin-orbit coupling is implied)
 
-`$ python ${WIENROOT}/SRC_BerryPI/BerryPI/WloopPHI.py Wloop.in [-sp] [-orb]`
+`$ python ${WIENROOT}/SRC_BerryPI/BerryPI/WloopPHI.py Wloop.in [-sp] [-orb] [-p]`
