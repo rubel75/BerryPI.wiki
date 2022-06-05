@@ -35,7 +35,7 @@ Step-by-step instructions:
 
    <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/band-struct.PNG" alt="Brillouin zone (Wilson loop)" width="250"/>
 
-   The band crossing of interested is marked as `WP` on the figure above. We can compare it to Fig. 5a in [Tsirkin _et al_. Phys. Rev. B 96, 045102 (2017)](https://doi.org/10.1103/PhysRevB.96.045102), where each band crossing is marked with its own chirality. The one we selected corresponds to chirality of 3.
+   The band crossing of interest is marked as `WP` on the figure above. We can compare it to Fig. 5a in [Tsirkin _et al_. Phys. Rev. B 96, 045102 (2017)](https://doi.org/10.1103/PhysRevB.96.045102), where each band crossing is marked with its own chirality. The one we selected corresponds to chirality of 3.
 
 8. Determine index of the band located immediately below the crossing of interest in the figure above. For this we need to check eigenvalues at Γ point in the `case.energyso` file and take into account the energy range of bands listed in `case.scf2` file. Note that energies on the band structure plot are measured relative to the Fermi energy.
 
