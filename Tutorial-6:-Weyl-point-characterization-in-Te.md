@@ -1,4 +1,4 @@
-In this tutorial, we calculate the chirality of a Weyl point in Te using `WIEN2K` density functional package. The entire procedure will be done by `WloopPHI` code. We construct a small loop in _k_ space (a Wilson loop) and translate the loop such that it forms a cylinder which encloses the Weyl point of interest. `WloopPHI` is a python code that calculates the Berry phase along each Wilson loop. For the calculation of Berry phase it uses the `BerryPI` code implemented in `WIEN2k`. More details about the method can be found in [arXiv:2008.08124 [cond-mat.mtrl-sci] (2020)](https://arxiv.org/abs/2008.08124). This tutorial demonstrates possibility of characterization of Weyl points with chirality greater than 1 as discussed in  [Tsirkin _et al_. Phys. Rev. B 96, 045102 (2017)](https://doi.org/10.1103/PhysRevB.96.045102). We are thankful to Stepan Tsirkin for helpful discussions and suggestions during preparation of this tutorial.
+In this tutorial, we calculate the chirality of a Weyl point in Te using `WIEN2K` density functional package. The entire procedure will be done by `WloopPHI` code. We construct a small loop in _k_ space (a Wilson loop) and translate the loop such that it forms a cylinder which encloses the Weyl point of interest. `WloopPHI` is a python code that calculates the Berry phase along each Wilson loop. For the calculation of Berry phase it uses the `BerryPI` code implemented in `WIEN2k`. More details about the method can be found in [arXiv:2008.08124 [cond-mat.mtrl-sci] (2020)](https://arxiv.org/abs/2008.08124). This tutorial demonstrates possibility of characterization of Weyl points with chirality greater than 1 as discussed in [Tsirkin _et al_. Phys. Rev. B 96, 045102 (2017)](https://doi.org/10.1103/PhysRevB.96.045102). We are thankful to Stepan Tsirkin for helpful discussions and suggestions during preparation of this tutorial.
 
 Step-by-step instructions:
 
@@ -6,7 +6,7 @@ Step-by-step instructions:
 
    1 atom Te(0.2633, 0, 1/3), space group 152, lattice parameters (in Bohrs): a = b = 8.422887, c = 11.204186, and angles α = β = 90&#176;, γ = 120&#176;.
 
-   <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/structure.PNG" alt="Crystal structure of Te" width="400"/>
+   <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/structure.PNG" alt="Crystal structure of Te" width="300"/>
 
 2. Initialize the calculation with PBE, 3% reduction of muffin-tin radii R<sub>MT</sub>, the product min(R<sub>MT</sub>)K<sub>max</sub> = 7, and 500 _k_ points in the whole BZ.
 
@@ -33,7 +33,13 @@ Step-by-step instructions:
 
 7. In `w2web` under `Tasks > Bandstructure` edit `case.insp`. Insert the correct Fermi energy and select the energy range for plotting between -5 and -2 eV, set `major ticks` to 1 eV. Execute `x spaghetti` with `-so` option to include SOC and then `plot bandstructure`.
 
-   <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/band-struct.PNG" alt="Brillouin zone (Wilson loop)" width="400"/>
+   <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/band-struct.PNG" alt="Brillouin zone (Wilson loop)" width="250"/>
+
+   The band crossing of interested is marked as `WP` on the figure above. You can compare it to Fig. 5a in [Tsirkin _et al_. Phys. Rev. B 96, 045102 (2017)](https://doi.org/10.1103/PhysRevB.96.045102), where each band crossing is marked with its own chirality. The one we selected corresponds to chirality of 3.
+
+8. Determine index of the band located immediately below the crossing of interest in the figure above. For this you need to check eigenvalues at Γ point in the `case.energyso` file and take into account the energy range of bands listed in `case.scf2` file. Note that energies on the band structure plot are measured relative to the Fermi energy.
+
+9. 
 
 <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/BZ-loop.PNG" alt="Brillouin zone (Wilson loop)" width="400"/>
 
