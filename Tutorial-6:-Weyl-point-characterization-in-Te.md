@@ -87,4 +87,27 @@ Step-by-step instructions:
 
     BerryPI will automatically connect the first and last points to form a loop in _k_ space. It is tricky to select a correct size of the loop. The loop should be small enough to capture only one Weyl point. However, tiny loops require more steps along the translation direction to achieve a smooth phase evolution.
 
-<img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/berry-phase.PNG" alt="Berry phase" width="400"/>
+11. Execute `WloopPHI` from your WIEN2k case directory.
+    
+    `python $WIENROOT/SRC_BerryPI/BerryPI/WloopPHI.py Wloop.in`
+    
+    This is the most computationally intensive part. The `WloopPHI` script automatically executes the BerryPI to calculate the Berry phase `φ` on each Wilson loop along the translation trajectory. The output data are written in the `PHI.dat` file.
+    ```
+    # Loop (z)       BerryPhase(BP)   BP(-/+pi wrap)   BP(unwrap)/2pi
+    -0.15000          -7.23112          -0.94794          -0.15087
+    -0.14000          5.20487          -1.07831          -0.17162
+    -0.13000          11.32915          -1.23722          -0.19691
+    -0.12000          4.85522          -1.42797          -0.22727
+    -0.11000          -1.65461          -1.65461          -0.26334
+    -0.10000          -8.20733          -1.92415          -0.30624
+    -0.09000          -2.24443          -2.24443          -0.35721
+    -0.08000          3.65709          -2.62609          -0.41796
+    -0.07000          -9.36478          -3.08159          -0.49045
+    ...
+    ```
+
+12. Plot the Berry phase vs k<sub>z</sub> from `PHI.dat` file (first and last columns). The Weyl point chirality is the phase (divided by 2π) accumulated while the loop traverses through the Weyl point. It is the same as a flux of a Berry curvature through the surface of a cylinder that encloses the Weyl point. It can only be an integer number.
+
+    <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/berry-phase.PNG" alt="Berry phase" width="400"/>
+
+    Here the Weyl point chirality is = 3. The sign is a matter of convention.
