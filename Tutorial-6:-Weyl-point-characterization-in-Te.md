@@ -110,4 +110,4 @@ Step-by-step instructions:
 
     <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/berry-phase.PNG" alt="Berry phase" width="400"/>
 
-    Here the Weyl point chirality is = 3. The sign is a matter of convention.
+    Here the Weyl point chirality is = 3. The sign is a matter of convention. If you encounter a Weyl point of the opposite sign, the phase will wind up provided you are consistent with the order/direction in which you select _k_ points on the loop and the translation direction. (See discussion )
