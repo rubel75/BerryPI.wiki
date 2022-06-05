@@ -35,15 +35,15 @@ Step-by-step instructions:
 
    <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/band-struct.PNG" alt="Brillouin zone (Wilson loop)" width="250"/>
 
-   The band crossing of interested is marked as `WP` on the figure above. You can compare it to Fig. 5a in [Tsirkin _et al_. Phys. Rev. B 96, 045102 (2017)](https://doi.org/10.1103/PhysRevB.96.045102), where each band crossing is marked with its own chirality. The one we selected corresponds to chirality of 3.
+   The band crossing of interested is marked as `WP` on the figure above. We can compare it to Fig. 5a in [Tsirkin _et al_. Phys. Rev. B 96, 045102 (2017)](https://doi.org/10.1103/PhysRevB.96.045102), where each band crossing is marked with its own chirality. The one we selected corresponds to chirality of 3.
 
-8. Determine index of the band located immediately below the crossing of interest in the figure above. For this you need to check eigenvalues at Γ point in the `case.energyso` file and take into account the energy range of bands listed in `case.scf2` file. Note that energies on the band structure plot are measured relative to the Fermi energy.
+8. Determine index of the band located immediately below the crossing of interest in the figure above. For this we need to check eigenvalues at Γ point in the `case.energyso` file and take into account the energy range of bands listed in `case.scf2` file. Note that energies on the band structure plot are measured relative to the Fermi energy.
 
 9. We need to construct a Wilson loop as shown in the figure below.
 
    <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/BZ-loop.PNG" alt="Brillouin zone (Wilson loop)" width="400"/>
 
-   This python utility [WloopIN.py](https://github.com/spichardo/BerryPI/blob/master/utils/WloopIN.py) is very helpful. You will need to edit this section to set up the Weyl point tentative location, loop radius, loop translation direction, starting and ending coordinates along the translation direction, number of points on the loop:
+   This python utility [WloopIN.py](https://github.com/spichardo/BerryPI/blob/master/utils/WloopIN.py) is very helpful. We will need to edit this section to set up the Weyl point tentative location, loop radius, loop translation direction, starting and ending coordinates along the translation direction, number of points on the loop:
 
    ```
    # Enter the precise location of Weyl point (x, y, z).
@@ -87,8 +87,8 @@ Step-by-step instructions:
 
     BerryPI will automatically connect the first and last points to form a loop in _k_ space. It is tricky to select a correct size of the loop. The loop should be small enough to capture only one Weyl point. However, tiny loops require more steps along the translation direction to achieve a smooth phase evolution.
 
-11. Execute `WloopPHI` from your WIEN2k case directory.
-    
+11. Execute `WloopPHI` from the WIEN2k case directory:
+
     `python $WIENROOT/SRC_BerryPI/BerryPI/WloopPHI.py Wloop.in`
     
     This is the most computationally intensive part. The `WloopPHI` script automatically executes the BerryPI to calculate the Berry phase `φ` on each Wilson loop along the translation trajectory. The output data are written in the `PHI.dat` file.
