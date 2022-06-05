@@ -106,7 +106,7 @@ Step-by-step instructions:
     ...
     ```
 
-12. Plot the Berry phase vs k<sub>z</sub> from `PHI.dat` file (first and last columns). The Weyl point chirality is the phase (divided by 2π) accumulated while the loop traverses through the Weyl point. It is the same as a flux of a Berry curvature through the surface of a cylinder that encloses the Weyl point. It can only be an integer number.
+12. Plot the Berry phase vs k<sub>z</sub> from `PHI.dat` file (first and last columns). The Weyl point chirality is the phase (divided by 2π) accumulated while the loop traverses through the Weyl point. It is the same as a flux of a Berry curvature through the wall of a cylinder that encloses the Weyl point. It can only be an integer number.
 
     <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/berry-phase.PNG" alt="Berry phase" width="400"/>
 
