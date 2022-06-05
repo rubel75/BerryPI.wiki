@@ -12,6 +12,14 @@ Step-by-step instructions:
 
    `init_lapw -b -vxc 13 -red 3 -rkmax 7 -numk 500`
 
+3. Initialize the spin-orbit coupling (SOC) using all the default parameters.
+
+   `init_so_lapw`
+
+4. Perform a self-consistent field (SCF) calculation with the energy convergence of 10<sup>−4</sup> Ry, and charge convergence of 10<sup>−3</sup> e.
+
+   `run_lapw -ec 0.0001 -cc 0.001 -so`
+
 <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/BZ-k-path.PNG" alt="Brillouin zone (k path)" width="600"/>
 
 <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/BZ-loop.PNG" alt="Brillouin zone (Wilson loop)" width="400"/>
