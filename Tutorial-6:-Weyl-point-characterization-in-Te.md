@@ -39,8 +39,52 @@ Step-by-step instructions:
 
 8. Determine index of the band located immediately below the crossing of interest in the figure above. For this you need to check eigenvalues at Γ point in the `case.energyso` file and take into account the energy range of bands listed in `case.scf2` file. Note that energies on the band structure plot are measured relative to the Fermi energy.
 
-9. 
+9. We need to construct a Wilson loop as shown in the figure below.
 
-<img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/BZ-loop.PNG" alt="Brillouin zone (Wilson loop)" width="400"/>
+   <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/BZ-loop.PNG" alt="Brillouin zone (Wilson loop)" width="400"/>
+
+   This python utility [WloopIN.py](https://github.com/spichardo/BerryPI/blob/master/utils/WloopIN.py) is very helpful. You will need to edit this section to set up the Weyl point tentative location, loop radius, loop translation direction, starting and ending coordinates along the translation direction, number of points on the loop:
+
+   ```
+   # Enter the precise location of Weyl point (x, y, z).
+   cx, cy, cz = 0, 0, 0
+   # Enter the radius of a loop
+   r = 0.1
+   # Trajectory direction.
+   direction = str('z')
+   # Starting point and End point.
+   S, E = -0.15, 0.15
+   # How many vertex points for Wilson loop
+   n = 16
+   ```
+
+   The script will prepare a file `WloopCoordinate.dat` with loop coordinates.
+
+10. In the `case` folder create the input file `Wloop.in`. It specifies the loop coordinates (prepared in the previous step), number of steps along the translation direction, and the band range.
+
+    ```
+    31
+    1:39
+    &WloopCoordinate
+    0.10000 0.00000 -0.15000 ; 0.10000 0.00000 0.15000
+    0.09239 0.03827 -0.15000 ; 0.09239 0.03827 0.15000
+    0.07071 0.07071 -0.15000 ; 0.07071 0.07071 0.15000
+    0.03827 0.09239 -0.15000 ; 0.03827 0.09239 0.15000
+    0.00000 0.10000 -0.15000 ; 0.00000 0.10000 0.15000
+    -0.03827 0.09239 -0.15000 ; -0.03827 0.09239 0.15000
+    -0.07071 0.07071 -0.15000 ; -0.07071 0.07071 0.15000
+    -0.09239 0.03827 -0.15000 ; -0.09239 0.03827 0.15000
+    -0.10000 0.00000 -0.15000 ; -0.10000 0.00000 0.15000
+    -0.09239 -0.03827 -0.15000 ; -0.09239 -0.03827 0.15000
+    -0.07071 -0.07071 -0.15000 ; -0.07071 -0.07071 0.15000
+    -0.03827 -0.09239 -0.15000 ; -0.03827 -0.09239 0.15000
+    -0.00000 -0.10000 -0.15000 ; -0.00000 -0.10000 0.15000
+    0.03827 -0.09239 -0.15000 ; 0.03827 -0.09239 0.15000
+    0.07071 -0.07071 -0.15000 ; 0.07071 -0.07071 0.15000
+    0.09239 -0.03827 -0.15000 ; 0.09239 -0.03827 0.15000
+    END
+    ```
+
+    BerryPI will automatically connect the first and last points to form a loop in _k_ space. It is tricky to select a correct size of the loop. The loop should be small enough to capture only one Weyl point. However, tiny loops require more steps along the translation direction to achieve a smooth phase evolution.
 
 <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/berry-phase.PNG" alt="Berry phase" width="400"/>
