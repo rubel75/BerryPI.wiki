@@ -31,7 +31,9 @@ Step-by-step instructions:
    x lapwso
    ```
 
-7. In `w2web` under `Tasks > Bandstructure` edit `case.insp`. Insert the correct Fermi energy and select the energy range for plotting between -3 and 0 eV. Execute `x spaghetti` with `-so` option to include SOC and then `plot bandstructure`.
+7. In `w2web` under `Tasks > Bandstructure` edit `case.insp`. Insert the correct Fermi energy and select the energy range for plotting between -5 and -2 eV, set `major ticks` to 1 eV. Execute `x spaghetti` with `-so` option to include SOC and then `plot bandstructure`.
+
+   <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/band-struct.PNG" alt="Brillouin zone (Wilson loop)" width="400"/>
 
 <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/BZ-loop.PNG" alt="Brillouin zone (Wilson loop)" width="400"/>
 
