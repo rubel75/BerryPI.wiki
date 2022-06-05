@@ -8,6 +8,8 @@ Step-by-step instructions:
 
    <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/structure.PNG" alt="Crystal structure of Te" width="300"/>
 
+   Once the structure is saved, two additional equivalent Te atoms will be added automatically at (0, 0.2633, 2/3) and (0.7367, 0.7367, 0).
+
 2. Initialize the calculation with PBE, 3% reduction of muffin-tin radii R<sub>MT</sub>, the product min(R<sub>MT</sub>)K<sub>max</sub> = 7, and 500 _k_ points in the whole BZ.
 
    `init_lapw -b -vxc 13 -red 3 -rkmax 7 -numk 500`
