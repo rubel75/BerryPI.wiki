@@ -1,5 +1,11 @@
 In this tutorial, we calculate the chirality of a Weyl point in Te using `WIEN2K` density functional package. The entire procedure will be done by `WloopPHI` code. We construct a small loop in _k_ space (a Wilson loop) and translate the loop such that it forms a cylinder which encloses the Weyl point of interest. `WloopPHI` is a python code that calculates the Berry phase along each Wilson loop. For the calculation of Berry phase it uses the `BerryPI` code implemented in `WIEN2k`. More details about the method can be found in [arXiv:2008.08124 [cond-mat.mtrl-sci] (2020)](https://arxiv.org/abs/2008.08124). This tutorial demonstrates possibility of characterization of Weyl points with chirality greater than 1 as discussed in  [Tsirkin _et al_. Phys. Rev. B 96, 045102 (2017)](https://doi.org/10.1103/PhysRevB.96.045102). We are thankful to Stepan Tsirkin for helpful discussions and suggestions during preparation of this tutorial.
 
+Step-by-step instructions:
+
+1. Construct a structure file using `w2web` (or a `makestruct` utility in the command line):
+
+   1 atom Te(0.2633, 0, 1/3), space group 152, lattice parameters (in Bohrs): a = b = 8.422887, c = 11.204186, and angles α = β = 90&#176;, γ = 120&#176;.
+
 <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/structure.PNG" alt="Crystal structure of Te" width="400"/>
 
 <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/BZ-k-path.PNG" alt="Brillouin zone (k path)" width="600"/>
