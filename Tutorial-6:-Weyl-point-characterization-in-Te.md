@@ -6,7 +6,11 @@ Step-by-step instructions:
 
    1 atom Te(0.2633, 0, 1/3), space group 152, lattice parameters (in Bohrs): a = b = 8.422887, c = 11.204186, and angles α = β = 90&#176;, γ = 120&#176;.
 
-<img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/structure.PNG" alt="Crystal structure of Te" width="400"/>
+   <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/structure.PNG" alt="Crystal structure of Te" width="400"/>
+
+2. Initialize the calculation with PBE, 3% reduction of muffin-tin radii R<sub>MT</sub>, the product min(R<sub>MT</sub>)K<sub>max</sub> = 7, and 500 _k_ points in the whole BZ.
+
+   `init_lapw -b -vxc 13 -red 3 -rkmax 7 -numk 500`
 
 <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/BZ-k-path.PNG" alt="Brillouin zone (k path)" width="600"/>
 
