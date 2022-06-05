@@ -62,7 +62,7 @@ The steps are shown below:
     END
     ```
 
-    Here `91` is the number of Wilson loops along the trajectory, `1:84` is the range of bands included in calculation of Berry phase, `0.2500 0.0000 1.0000 ; 0.2500 0.0000 0.0000` are initial and final (after semicolon) coordinates of _k_ points that form a Wilson loop. BerryPI will automatically connect the first and last points to form a loop in _k_ space. The loop should be as small as possible. Otherwise, neighboring Weyl points can contribute to the Berry flux through the loop. This can interfere with the Berry flux from the Weyl point in question and create barriers for determining the Weyl point chirality (see Fig. 2 in [arXiv:2008.08124 [cond-mat.mtrl-sci] (2020)](https://arxiv.org/abs/2008.08124)).
+    Here `91` is the number of Wilson loops along the trajectory, `1:84` is the range of bands included in calculation of Berry phase, `0.2500 0.0000 1.0000 ; 0.2500 0.0000 0.0000` are initial and final (after semicolon) coordinates of _k_ points that form a Wilson loop. BerryPI will automatically connect the first and last points to form a loop in _k_ space. The loop should be as small as possible. Otherwise, neighboring Weyl points can contribute to the Berry flux through the loop. This can interfere with the Berry flux from the Weyl point in question and create barriers for determining the Weyl point chirality (see Fig. 2 in [Comp. Phys. Commun. 270, 108147 (2022)](https://doi.org/10.1016/j.cpc.2021.108147)).
     
 11. Execute `WloopPHI` from your WIEN2k TaAs case directory. The variable `$WIENROOT` should point to your local WIEN2k installation folder (for example `/your/path/to/WIEN2k_19.2`).
     
