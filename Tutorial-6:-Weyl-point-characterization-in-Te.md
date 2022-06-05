@@ -20,7 +20,16 @@ Step-by-step instructions:
 
    `run_lapw -ec 0.0001 -cc 0.001 -so`
 
-<img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/BZ-k-path.PNG" alt="Brillouin zone (k path)" width="600"/>
+5. Generate a `A-Γ−A` _k_ path with 100 intermediate points using XCrysDen, and save the k point list to a file `case.klist_band`.
+
+   <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/BZ-k-path.PNG" alt="Brillouin zone (k path)" width="600"/>
+
+6. Recalculate the eigenvalues on the _k_ path selected:
+
+   ```
+   x lapw1 -band
+   x lapwso
+   ```
 
 <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/BZ-loop.PNG" alt="Brillouin zone (Wilson loop)" width="400"/>
 
