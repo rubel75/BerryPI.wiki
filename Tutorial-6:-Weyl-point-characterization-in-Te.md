@@ -112,8 +112,12 @@ Step-by-step instructions:
 
     <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/berry-phase.PNG" alt="Berry phase" width="400"/>
 
-    Here the Weyl point chirality is = 3 which is consistent with [Tsirkin _et al_. Phys. Rev. B 96, 045102 (2017)](https://doi.org/10.1103/PhysRevB.96.045102). The initial phase is not exactly 0 since the loop starts and finishes close the the Weyl point (k<sub>z</sub>=-0.15 and 0.15) when the flux of the Berry curvature through the loop is still finite. We could have started further away, but it would require more steps along the translation direction to achieve a smooth evolution of the Berry phase vs k<sub>z</sub>.
+    The initial phase is not exactly 0 since the loop starts and finishes close the the Weyl point (k<sub>z</sub>=-0.15 and 0.15) when the flux of the Berry curvature through the loop is still finite. We could have started further away, but it would require more steps along the translation direction to achieve a smooth evolution of the Berry phase vs k<sub>z</sub>.
 
     <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/berry-phase-explained.PNG" alt="Berry phase" width="700"/>
+
+    If we count the flux through all surfaces of the cylinder, we can conclude that the Weyl point chirality is = 3 which is consistent with [Tsirkin _et al_. Phys. Rev. B 96, 045102 (2017)](https://doi.org/10.1103/PhysRevB.96.045102). It is "unusual" for Weyl points to have the chirality different from 1 (or -1). Our band crossing of interest has a linear dispersion in the Gamma-A direction and a unique (cubic) band dispersion in the transverse direction (Gamma-M).
+
+    <img src="https://github.com/spichardo/BerryPI/raw/master/wiki/Te/band-struct-zoom.png" alt="Berry phase" width="350"/>
 
     The sign of the phase is a matter of convention. In this case our phase winds _down_. If we encounter a Weyl point of the opposite chirality, the phase will wind _up_ provided we are consistent with the order/direction in which we select _k_ points on the loop and the translation direction. (See discussion of the right-hand rule in [Comp. Phys. Commun. 270, 108147 (2022)](https://doi.org/10.1016/j.cpc.2021.108147).)
