@@ -33,3 +33,11 @@ Enable parallel calculation where it run `x lapw1 -p`, `x lapwso -p` and `x w2w 
 Weyl point - calculation of Chern number using Wloop.in input file (spin-orbit coupling is implied)
 
 `$ python ${WIENROOT}/SRC_BerryPI/BerryPI/WloopPHI.py Wloop.in [-sp] [-orb] [-p]`
+
+Calculation of hybrid Wannier charge centers (spin-orbit coupling is implied, )
+
+`$ cp ${WIENROOT}/SRC_BerryPI/BerryPI/wcc.py ./` # copy driver file to the case folder
+
+`$ vi wcc.py` # edit a section with user input parameters (define plane, directions, etc.)
+
+`$ python wcc.py` # execute the diver from the case folder
