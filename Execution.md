@@ -34,10 +34,18 @@ Weyl point - calculation of Chern number using Wloop.in input file (spin-orbit c
 
 `$ python ${WIENROOT}/SRC_BerryPI/BerryPI/WloopPHI.py Wloop.in [-sp] [-orb] [-p]`
 
-Calculation of hybrid Wannier charge centers (spin-orbit coupling is implied, )
+Calculation of hybrid Wannier charge centers (spin-orbit coupling is implied)
 
 `$ cp ${WIENROOT}/SRC_BerryPI/BerryPI/wcc.py ./` # copy driver file to the case folder
 
-`$ vi wcc.py` # edit a section with user input parameters (define plane, directions, etc.)
+`$ vi wcc.py` # edit a section with user input parameters (define a plane, directions, etc.)
 
-`$ python wcc.py` # execute the diver from the case folder
+`$ python wcc.py` # execute the driver from the case folder
+
+Calculation of Chern number and Berry flux map (spin-orbit coupling is implied)
+
+`$ cp ${WIENROOT}/SRC_BerryPI/BerryPI/CherN.py ./` # copy driver file to the case folder
+
+`$ vi CherN.py` # edit a section with user input parameters (define a plane, range of bands, etc.)
+
+`$ python CherN.py` # execute the driver from the case folder
