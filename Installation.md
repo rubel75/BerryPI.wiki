@@ -8,7 +8,7 @@ To update BerryPI use one of the following methods:
   ```
   cd ${WIENROOT}/SRC_BerryPI
   mv BerryPI BerryPI-YYYY-MM-DD
-  git clone https://github.com/spichardo/BerryPI.git
+  git clone https://github.com/rubel75/BerryPI.git
   ```
 
 * Download BerryPI off the Github repository via 'Download ZIP' and extract BerryPI out of ZIP compression (Ex: `unzip master.zip`, `tar -xzvf master.zip`). Replace the content of `${WIENROOT}/SRC_BerryPI/BerryPI`
