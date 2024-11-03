@@ -44,9 +44,9 @@ Let's create a work directory _GaN-W_
 
 2. Initialize calculation
 
- `init_lapw -b -vxc 5 -rkmax 7 -numk 300`
+   `init_lapw -b -vxc 5 -rkmax 7 -numk 300 -nohdlo`
 
- Here we opt for LDA exchange-correlation functional and the resultant `8x8x4` k-mesh, which is dense enough for the purpose of this calculations.
+   Here we opt for LDA exchange-correlation functional and the resultant `8x8x4` k-mesh, which is dense enough for the purpose of this calculations. The `-nohdlo` switch is needed to avoid generation of high-derivative local orbitals by `LSTART`. Wien2wannier is **incompatible** with high-derivative local orbitals.
 
 3. Run SCF calculation
 
