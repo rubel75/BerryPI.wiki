@@ -40,9 +40,9 @@ LOCAL ROT MATRIX:    1.0000000 0.0000000 0.0000000
 
 2. Initialize calculation
 
- `init_lapw -b -vxc 13 -ecut -6 -numk 230`
+ `init_lapw -b -vxc 13 -ecut -6 -numk 230 -nohdlo`
 
- This should produce a k-mesh of 6x6x6. More details on sensitivity of the result to convergence parameters can be found at the end of this tutorial.
+ This should produce a k-mesh of 6x6x6. More details on sensitivity of the result to convergence parameters can be found at the end of this tutorial. The `-nohdlo` switch is needed to avoid generation of high-derivative local orbitals by `LSTART`. Wien2wannier is **incompatible** with high-derivative local orbitals.
 
 
 3. Run SCF sycle
