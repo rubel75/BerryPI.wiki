@@ -31,7 +31,9 @@ Here we perform calculation of a Born effective charge in GaAs. When lattice ang
 
 2. Initialize calculation
 
- `init_lapw -b -vxc 5 -rkmax 7 -numk 800`
+   `init_lapw -b -vxc 5 -rkmax 7 -numk 800 -nohdlo`
+
+   The `-nohdlo` switch is needed to avoid the generation of high-derivative local orbitals by `LSTART`. Wien2wannier is **incompatible** with high-derivative local orbitals.
 
 3. Edit the structure file _GaAs1.struct_
 
